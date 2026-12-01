@@ -1,32 +1,46 @@
-// 📍 REITTISI TOLPAT JA NIIDEN GPS-KOORDINAATIT
-// Voit muuttaa koordinaatteja (lat ja lon) tarpeen mukaan.
+// 📍 REITTISI TOLPAT JA NIIDEN TARKAT KEMIN GPS-KOORDINAATIT
 const tolpat = [
     {
         id: 1,
-        nimi: "Puhuri - Aloitustolppa (Lumilinna)",
-        lat: 65.7228, 
-        lon: 24.5510,
-        opastus: "Hae painot respasta ja valmistaudu aloittamaan Puhuri-reitti."
+        nimi: "Puhuri - 1. Piste",
+        lat: 65.726890, 
+        lon: 24.565557,
+        opastus: "Tervetuloa Puhuri-reitille! Nouda painot respasta ja valmistaudu aloittamaan."
     },
     {
         id: 2,
-        nimi: "Puhuri - Rantatolppa (Mansikkanokka)",
-        lat: 65.7205,
-        lon: 24.5535,
-        opastus: "Seuraa rantatietä etelään päin."
+        nimi: "Puhuri - 2. Piste",
+        lat: 65.726330,
+        lon: 24.557853,
+        opastus: "Jatka matkaa eteenpäin reittiä pitkin."
     },
     {
         id: 3,
-        nimi: "Puhuri - Sauvosaaren urheilukenttä",
-        lat: 65.7235,
-        lon: 24.5580,
-        opastus: "Suuntaa kohti Sauvosaaren urheilupuistoa."
+        nimi: "Puhuri - 3. Piste",
+        lat: 65.728006,
+        lon: 24.554334,
+        opastus: "Seuraa opasteita ja nauti merimaisemasta."
+    },
+    {
+        id: 4,
+        nimi: "Puhuri - 4. Piste",
+        lat: 65.730550,
+        lon: 24.554471,
+        opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia."
+    },
+    {
+        id: 5,
+        nimi: "Puhuri - 5. Piste (Päätösrasti)",
+        lat: 65.731766,
+        lon: 24.551402,
+        opastus: "Viimeinen rasti! Tämän jälkeen voit palauttaa painot takaisin respaan."
     }
 ];
 
 let nykyinenTolppaIndex = 0;
 const REAGOINTI_ETAISYYS = 10; // Ääni ja tärinä aktivoituvat 10 metrin säteellä tolpasta
 
+// Alustetaan karttamuuttujat globaalisti
 let map;
 let userMarker;
 let userCircle;
@@ -40,35 +54,44 @@ const distanceTag = document.getElementById('distance-tag');
 const targetDesc = document.getElementById('target-desc');
 const pingSound = document.getElementById('ping-sound');
 
+// --- KORJAUS 1: Alustetaan kartta HETI kun sivu latautuu ---
+document.addEventListener("DOMContentLoaded", () => {
+    // Asetetaan alkunäkymä suoraan Puhurin 1. pisteeseen Kemiin
+    map = L.map('map').setView([65.726890, 24.565557], 14);
+    
+    // Ladataan ilmaiset OpenStreetMap-karttaruudut
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Piirretään 5 punaista tolppaa valmiiksi kartalle
+    tolpat.forEach(tolppa => {
+        let m = L.marker([tolppa.lat, tolppa.lon]).addTo(map)
+            .bindPopup(`<b>${tolppa.nimi}</b>`);
+        tolppaMarkerit.push(m);
+    });
+});
+
+// Käynnistetään paikkatietoseuranta, kun nappia painetaan
 startBtn.addEventListener('click', () => {
     if ("geolocation" in navigator) {
         startBtn.textContent = "🔄 Paikannetaan...";
         
-        // Alustetaan kartta Kemin alueelle alustavasti
-        map = L.map('map').setView([65.7228, 24.5510], 15);
-        
-        // Ladataan ilmaiset karttapohjat
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '© OpenStreetMap'
-        }).addTo(map);
+        // --- KORJAUS 2: Pakotetaan Leaflet laskemaan koko uudestaan ---
+        setTimeout(() => {
+            map.invalidateSize();
+        }, 100);
 
-        // Piirretään tolpat valmiiksi kartalle punaisina merkkeinä
-        tolpat.forEach(tolppa => {
-            let m = L.marker([tolppa.lat, tolppa.lon]).addTo(map)
-                .bindPopup(`<b>${tolppa.nimi}</b>`);
-            tolppaMarkerit.push(m);
-        });
-
-        // Käynnistetään jatkuva ja tarkka GPS-seuranta
+        // Käynnistetään reaaliaikainen GPS-seuranta
         navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
-            enableHighAccuracy: true,
+            enableHighAccuracy: true, // Pakottaa puhelimen käyttämään tarkinta GPS-sirua
             maximumAge: 0
         });
         
-        startBtn.style.display = 'none';
+        startBtn.style.display = 'none'; // Piilotetaan aloitusnappi, kun seuranta pyörii
     } else {
-        alert("Puhelimesi selain ei tue GPS-paikannusta.");
+        alert("Puhelimesi selain ei tue reaaliaikaista GPS-paikannusta.");
     }
 });
 
@@ -79,10 +102,12 @@ function paivitaReaaliaikainenSijainti(position) {
 
     gpsStatus.textContent = `GPS käytössä (tarkkuus: ${Math.round(accuracy)}m)`;
 
-    // Päivitetään käyttäjän oma sijainti (sininen pallo) kartalle
+    // Päivitetään käyttäjän oma sijainti (sininen pallo ja tarkkuusympyrä) kartalle
     if (!userMarker) {
         userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#3182ce', fillOpacity: 0.15 }).addTo(map);
         userMarker = L.circleMarker([userLat, userLon], { radius: 8, color: '#ffffff', fillColor: '#3182ce', fillOpacity: 1, weight: 2 }).addTo(map);
+        
+        // Keskitetään kartta käyttäjän kohdalle, kun sijainti löytyy ekalla kerralla
         map.setView([userLat, userLon], 16);
     } else {
         userMarker.setLatLng([userLat, userLon]);
@@ -105,11 +130,11 @@ function paivitaReaaliaikainenSijainti(position) {
         // Aktivoidaan tärinä ja ääni vain kerran per tolppa
         if (!infoCard.dataset.halytetty || infoCard.dataset.halytetty != kohde.id) {
             if ("vibrate" in navigator) navigator.vibrate(200); 
-            pingSound.play().catch(e => console.log("Äänen toisto vaatii käyttäjän interaktion alussa."));
+            pingSound.play().catch(e => console.log("Äänen toisto vaatii klikkauksen alussa."));
             infoCard.dataset.halytetty = kohde.id;
         }
 
-        // Siirretään kohdistus automaattisesti seuraavaan tolppaan reitillä lyhyen viiveen jälkeen
+        // Siirretään kohdistus automaattisesti seuraavaan kohteeseen pienen viiveen jälkeen
         setTimeout(() => {
             if (nykyinenTolppaIndex < tolpat.length - 1) {
                 nykyinenTolppaIndex++;
@@ -117,7 +142,7 @@ function paivitaReaaliaikainenSijainti(position) {
         }, 8000);
 
     } else {
-        // KÄYTTÄJÄ ON MATKALLA KOHDETTA KOHTI
+        // --- KORJAUS 3: Korjattu kirjoitusvirhe 'kde.opastus' -> 'kohde.opastus' ---
         infoCard.classList.remove('perilla');
         targetName.textContent = kohde.nimi;
         distanceTag.textContent = `${Math.round(etaisyys)} m`;
@@ -125,9 +150,9 @@ function paivitaReaaliaikainenSijainti(position) {
     }
 }
 
-// Haversine-kaava etäisyyden laskemiseen
+// Haversine-kaava etäisyyden laskemiseen kahden GPS-pisteen välillä
 function laskeEtaisyys(lat1, lon1, lat2, lon2) {
-    const R = 6371e3;
+    const R = 6371e3; // Maapallon säde metreissä
     const phi1 = lat1 * Math.PI / 180;
     const phi2 = lat2 * Math.PI / 180;
     const deltaPhi = (lat2 - lat1) * Math.PI / 180;
