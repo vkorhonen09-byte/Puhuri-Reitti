@@ -26,10 +26,10 @@ window.onload = () => {
     pingSound = document.getElementById('ping-sound');
 
     try {
-        // Alustetaan kartta Puhurin 1. pisteeseen
-        map = L.map('map', { zoomControl: true }).setView([65.726890, 24.565557], 15);
+        // Alustetaan kartta Puhurin 1. pisteeseen Kemiin
+        map = L.map('map').setView([65.726890, 24.565557], 15);
         
-        // Käytetään laadukasta ja selkeää karttapohjaa
+        // KORJAUS: Palautettu pomminvarma vapaa OpenStreetMap-karttaporras
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '© OpenStreetMap'
@@ -42,10 +42,10 @@ window.onload = () => {
             tolppaMarkerit.push(m);
         });
 
-        // Pakotetaan kartan oikea koko piirrossa
+        // Pakotetaan kartan koon laskenta
         setTimeout(() => { map.invalidateSize(); }, 400);
 
-        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Käynnistä GPS.";
+        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Käynnistä GPS painikkeesta.";
     } catch (e) {
         console.error("Alustusvirhe:", e);
         if (gpsStatus) gpsStatus.textContent = "Kartan latausvirhe. Päivitä sivu.";
@@ -84,9 +84,8 @@ function paivitaReaaliaikainenSijainti(position) {
     const userLon = position.coords.longitude;
     const accuracy = position.coords.accuracy;
 
-    if (gpsStatus) gpsStatus.textContent = `GPS käytössä (tarkkuus: ${Math.round(accuracy)}m)`;
+    if (gpsStatus) gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
 
-    // Päivitetään käyttäjän sijaintipallo tyylikkäällä neon-sinisellä värillä
     if (!userMarker) {
         userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#0ea5e9', fillColor: '#0ea5e9', fillOpacity: 0.1, weight: 1 }).addTo(map);
         userMarker = L.circleMarker([userLat, userLon], { radius: 7, color: '#ffffff', fillColor: '#0ea5e9', fillOpacity: 1, weight: 2.5 }).addTo(map);
@@ -104,7 +103,7 @@ function paivitaReaaliaikainenSijainti(position) {
         if (infoCard) infoCard.classList.add('perilla');
         if (targetName) targetName.textContent = `📍 ${kohde.nimi}`;
         if (distanceTag) distanceTag.textContent = "GO!";
-        if (targetDesc) targetDesc.innerHTML = "<strong>🏋️ Katso tämän rastin treeniliikkeet ja suoritusohjeet fyysisestä tolpasta edessäsi!</strong>";
+        if (targetDesc) targetDesc.innerHTML = "<strong>🏋️ Katso tämän rastin treeniliikkeet fyysisestä tolpasta edessäsi!</strong>";
         
         if (!infoCard.dataset.halytetty || infoCard.dataset.halytetty != kohde.id) {
             if ("vibrate" in navigator) navigator.vibrate(200); 
@@ -135,7 +134,7 @@ function laskeEtaisyys(lat1, lon1, lat2, lon2) {
 
     const a = Math.sin(deltaPhi / 2) * Math.sin(deltaPhi / 2) +
               Math.cos(phi1) * Math.cos(phi2) *
-              Math.sin(deltaLambda / 2) * Math.sin(deltaLambda / 2);
+              作sin(deltaLambda / 2) * Math.sin(deltaLambda / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
     return R * c;
