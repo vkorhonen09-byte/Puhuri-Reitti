@@ -53,50 +53,54 @@ const distanceTag = document.getElementById('distance-tag');
 const targetDesc = document.getElementById('target-desc');
 const pingSound = document.getElementById('ping-sound');
 
-// Käynnistetään KARTTA JA GPS, kun nappia painetaan
-startBtn.addEventListener('click', () => {
-    startBtn.textContent = "🔄 Alustetaan...";
-    
-    // 1. Alustetaan Leaflet-kartta heti
+// --- VAIHE 1: Alustetaan kartta tasan KERRAN heti kun sivu latautuu ---
+document.addEventListener("DOMContentLoaded", () => {
     try {
+        // Luodaan kartta ja keskitetään se aluksi 1. pisteeseen Kemiin
         map = L.map('map').setView([65.726890, 24.565557], 15);
         
+        // Ladataan OpenStreetMap-karttapohja
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // Piirretään tolpat kartalle
+        // Piirretään reitin 5 punaista tolppaa valmiiksi kartalle
         tolpat.forEach(tolppa => {
             let m = L.marker([tolppa.lat, tolppa.lon]).addTo(map)
                 .bindPopup(`<b>${tolppa.nimi}</b>`);
             tolppaMarkerit.push(m);
         });
 
-        // Pakotetaan kartta piirtymään oikein
-        setTimeout(() => { map.invalidateSize(); }, 200);
-
+        gpsStatus.textContent = "Kartta valmis. Paina käynnistääksesi GPS.";
     } catch (e) {
-        console.error("Karttavirhe:", e);
-        gpsStatus.textContent = "Kartan alustus epäonnistui.";
-        return;
+        console.error("Kartan alkualustus epäonnistui:", e);
+        gpsStatus.textContent = "Kartan latausvirhe. Päivitä sivu.";
     }
+});
 
-    // 2. Käynnistetään puhelimen GPS-seuranta
+// --- VAIHE 2: Käynnistetään pelkkä GPS-seuranta, kun nappia painetaan ---
+startBtn.addEventListener('click', () => {
+    startBtn.textContent = "🔄 Käynnistetään GPS...";
+    
     if ("geolocation" in navigator) {
-        // Tuodaan lasinen tietokortti näkyviin
+        // Tuodaan lasinen kohdekortti näkyviin
         if (infoCard) infoCard.classList.remove('hidden');
 
+        // Pakotetaan kartta laskemaan kokonsa uudelleen käyttöliittymän asettuessa
+        setTimeout(() => { map.invalidateSize(); }, 100);
+
+        // Käynnistetään reaaliaikainen paikkatietoseuranta
         navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
-            enableHighAccuracy: true, // Pakottaa puhelimen käyttämään tarkinta GPS:ää
-            timeout: 10000,           // Odotetaan signaalia max 10 sekuntia
+            enableHighAccuracy: true, // Pyydetään puhelimelta tarkin mahdollinen GPS-signaali
+            timeout: 15000,           // Odotetaan signaalia max 15 sekuntia
             maximumAge: 0
         });
 
         startBtn.style.display = 'none'; // Piilotetaan aloitusnappi
-        gpsStatus.textContent = "Haetaan GPS-signaalia...";
+        gpsStatus.textContent = "Etsitään GPS-signaalia (mene ulos tai ikkunan lähelle)...";
     } else {
-        alert("Puhelimesi selain ei tue GPS-paikannusta.");
+        alert("Puhelimesi selain ei tue reaaliaikaista GPS-paikannusta.");
     }
 });
 
@@ -107,10 +111,12 @@ function paivitaReaaliaikainenSijainti(position) {
 
     gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
 
-    // Päivitetään käyttäjän oma sijainti (sininen pallo) kartalle
+    // Päivitetään käyttäjän oma sijainti (sininen pallo ja tarkkuusympyrä) kartalle
     if (!userMarker) {
         userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#3182ce', fillOpacity: 0.15 }).addTo(map);
         userMarker = L.circleMarker([userLat, userLon], { radius: 8, color: '#ffffff', fillColor: '#3182ce', fillOpacity: 1, weight: 2 }).addTo(map);
+        
+        // Keskitetään kartta käyttäjään heti, kun eka kunnon signaali saadaan
         map.setView([userLat, userLon], 16);
     } else {
         userMarker.setLatLng([userLat, userLon]);
@@ -130,10 +136,11 @@ function paivitaReaaliaikainenSijainti(position) {
         
         if (!infoCard.dataset.halytetty || infoCard.dataset.halytetty != kohde.id) {
             if ("vibrate" in navigator) navigator.vibrate(200); 
-            pingSound.play().catch(e => console.log("Äänen toisto vaatii klikkauksen."));
+            pingSound.play().catch(e => console.log("Äänentoisto vaatii klikkauksen alussa."));
             infoCard.dataset.halytetty = kohde.id;
         }
 
+        // Vaihdetaan kohde seuraavaan pisteeseen 8 sekunnin kuluttua
         setTimeout(() => {
             if (nykyinenTolppaIndex < tolpat.length - 1) {
                 nykyinenTolppaIndex++;
@@ -164,14 +171,13 @@ function laskeEtaisyys(lat1, lon1, lat2, lon2) {
     return R * c;
 }
 
-// Tarkka GPS-virheenkuuntelija
 function virheGPS(err) {
     if (err.code === 1) {
-        gpsStatus.textContent = "Sijaintivirhe: Salli sijaintiluvat puhelimesi selaimen asetuksista.";
+        gpsStatus.textContent = "Sijaintivirhe: Salli sijaintiluvat selaimen asetuksista.";
     } else if (err.code === 2) {
-        gpsStatus.textContent = "Sijaintivirhe: GPS-signaalia ei löydy (mene ulos tai ikkunan lähelle).";
+        gpsStatus.textContent = "Sijaintivirhe: GPS-signaalia ei löydy. Mene ulos maastoon.";
     } else if (err.code === 3) {
-        gpsStatus.textContent = "Sijaintivirhe: GPS-haku aikakatkaistiin. Yritä uudelleen.";
+        gpsStatus.textContent = "Sijaintivirhe: Paikannus aikakatkaistiin. Yritä uudelleen.";
     } else {
         gpsStatus.textContent = "Sijaintivirhe: Paikannus epäonnistui.";
     }
