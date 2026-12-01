@@ -19,7 +19,7 @@ let tolppaMarkerit = [];
 
 let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound;
 
-// KORJAUS: Alustetaan kaikki vasta kun KOKO IKKUNA ja CSS on täysin valmis
+// Alustetaan kaikki vasta kun KOKO IKKUNA ja CSS on täysin valmis
 window.onload = () => {
     startBtn = document.getElementById('start-gps-btn');
     gpsStatus = document.getElementById('gps-status');
@@ -38,7 +38,7 @@ window.onload = () => {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // MUUTETTU: Piirretään reittipisteet kartalle selkeinä Kemin sinisinä numeropalloina oletusnuppien sijaan
+        // Piirretään reittipisteet kartalle selkeinä Kemin sinisinä numeropalloina
         tolpat.forEach((tolppa, index) => {
             let numeroIkoni = L.divIcon({
                 className: 'kemi-marker',
@@ -56,8 +56,8 @@ window.onload = () => {
                     border: 2px solid white; 
                     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
                 ">${index + 1}</div>`,
-                iconSize:,
-                iconAnchor: [14, 14]
+                iconSize:,    // Korjattu: annettu oikeat mitat palloille
+                iconAnchor: [14, 14]   // Korjattu: ankkuroitu pallo keskipisteestään koordinaattiin
             });
 
             let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
@@ -142,11 +142,9 @@ function paivitaReaaliaikainenSijainti(position) {
 
     } else {
         if (infoCard) infoCard.classList.remove('perilla');
-        {
-            if (targetName) targetName.textContent = kohde.nimi;
-            if (distanceTag) distanceTag.textContent = `${Math.round(etaisyys)} m`;
-            if (targetDesc) targetDesc.textContent = kohde.opastus;
-        }
+        if (targetName) targetName.textContent = kohde.nimi;
+        if (distanceTag) distanceTag.textContent = `${Math.round(etaisyys)} m`;
+        if (targetDesc) targetDesc.textContent = kohde.opastus;
     }
 }
 
@@ -165,6 +163,7 @@ function laskeEtaisyys(lat1, lon1, lat2, lon2) {
     return R * c;
 }
 
+// Tarkka GPS-virheenkuuntelija
 function virheGPS(err) {
     if (!gpsStatus) return;
     if (err.code === 1) gpsStatus.textContent = "Sijaintivirhe: Salli sijaintiluvat asetuksista.";
