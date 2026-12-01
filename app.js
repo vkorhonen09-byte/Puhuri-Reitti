@@ -1,56 +1,23 @@
-// 📍 REITTISI TOLPAT JA NIIDEN TARKAT KEMIN GPS-KOORDINAATIT (Pisteet 1-5)
 const tolpat = [
-    {
-        id: 1,
-        nimi: "Puhuri - 1. Piste",
-        lat: 65.726890, 
-        lon: 24.565557,
-        opastus: "Tervetuloa Puhuri-reitille! Nouda painot respasta ja valmistaudu aloittamaan."
-    },
-    {
-        id: 2,
-        nimi: "Puhuri - 2. Piste",
-        lat: 65.726330,
-        lon: 24.557853,
-        opastus: "Jatka matkaa eteenpäin reittiä pitkin."
-    },
-    {
-        id: 3,
-        nimi: "Puhuri - 3. Piste",
-        lat: 65.728006,
-        lon: 24.554334,
-        opastus: "Seuraa opasteita ja nauti merimaisemasta."
-    },
-    {
-        id: 4,
-        nimi: "Puhuri - 4. Piste",
-        lat: 65.730550,
-        lon: 24.554471,
-        opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia."
-    },
-    {
-        id: 5,
-        nimi: "Puhuri - 5. Piste (Päätösrasti)",
-        lat: 65.731766,
-        lon: 24.551402,
-        opastus: "Viimeinen rasti! Tämän jälkeen voit palauttaa painot takaisin respaan."
-    }
+    { id: 1, nimi: "Puhuri - 1. Piste", lat: 65.726890, lon: 24.565557, opastus: "Tervetuloa Puhuri-reitille! Nouda painot respasta." },
+    { id: 2, nimi: "Puhuri - 2. Piste", lat: 65.726330, lon: 24.557853, opastus: "Jatka matkaa eteenpäin reittiä pitkin." },
+    { id: 3, nimi: "Puhuri - 3. Piste", lat: 65.728006, lon: 24.554334, opastus: "Seuraa opasteita ja nauti merimaisemasta." },
+    { id: 4, nimi: "Puhuri - 4. Piste", lat: 65.730550, lon: 24.554471, opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia." },
+    { id: 5, nimi: "Puhuri - 5. Piste (Päätösrasti)", lat: 65.731766, lon: 24.551402, opastus: "Viimeinen rasti! Tämän jälkeen palauta painot respaan." }
 ];
 
 let nykyinenTolppaIndex = 0;
-const REAGOINTI_ETAISYYS = 10; // Aktivoituu 10 metrin säteellä tolpasta
+const REAGOINTI_ETAISYYS = 10;
 
 let map;
 let userMarker;
 let userCircle;
 let tolppaMarkerit = [];
 
-// Esitellään HTML-elementit globaalisti
 let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound;
 
-// --- KAIKKI KÄYNNISTETÄÄN VASTA KUN HTML ON LADATTU ---
-document.addEventListener("DOMContentLoaded", () => {
-    // Haetaan HTML-elementit turvallisesti vasta nyt
+// KORJAUS: Alustetaan kaikki vasta kun KOKO IKKUNA ja CSS on täysin valmis
+window.onload = () => {
     startBtn = document.getElementById('start-gps-btn');
     gpsStatus = document.getElementById('gps-status');
     infoCard = document.getElementById('info-card');
@@ -59,8 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
     targetDesc = document.getElementById('target-desc');
     pingSound = document.getElementById('ping-sound');
 
-    // 1. Alustetaan kartta tasan KERRAN heti sivun latautuessa
     try {
+        // Luodaan kartta
         map = L.map('map').setView([65.726890, 24.565557], 15);
         
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -68,50 +35,47 @@ document.addEventListener("DOMContentLoaded", () => {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // Piirretään 5 punaista tolppaa valmiiksi kartalle
         tolpat.forEach(tolppa => {
             let m = L.marker([tolppa.lat, tolppa.lon]).addTo(map)
                 .bindPopup(`<b>${tolppa.nimi}</b>`);
             tolppaMarkerit.push(m);
         });
 
-        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Paina käynnistääksesi GPS.";
+        // Korjataan kokobugi heti latauksessa
+        setTimeout(() => { map.invalidateSize(); }, 300);
+
+        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Paina käynnistääksesi Puhuri.";
     } catch (e) {
-        console.error("Kartan alustusvirhe:", e);
+        console.error("Alustusvirhe:", e);
         if (gpsStatus) gpsStatus.textContent = "Kartan latausvirhe. Päivitä sivu.";
     }
 
-    // 2. Kuunnellaan aloitusnapin painallusta
     if (startBtn) {
         startBtn.addEventListener('click', () => {
             startBtn.textContent = "🔄 Käynnistetään GPS...";
             
             if ("geolocation" in navigator) {
-                // Tuodaan lasikortti näkyviin ja asetetaan ensimmäisen rastin tiedot heti valmiiksi
                 if (infoCard) infoCard.classList.remove('hidden');
                 
                 const ensimmainenKohde = tolpat[nykyinenTolppaIndex];
                 if (targetName) targetName.textContent = ensimmainenKohde.nimi;
                 if (targetDesc) targetDesc.textContent = ensimmainenKohde.opastus;
 
-                // Korjataan Leafletin koko-ongelmat mobiilissa
-                setTimeout(() => { map.invalidateSize(); }, 100);
+                setTimeout(() => { map.invalidateSize(); }, 200);
 
-                // Aloitetaan jatkuva GPS-seuranta
                 navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
                     enableHighAccuracy: true,
                     timeout: 15000,
                     maximumAge: 0
                 });
 
-                startBtn.style.display = 'none'; // Piilotetaan nappi
-                if (gpsStatus) gpsStatus.textContent = "Etsitään GPS-signaalia...";
+                startBtn.style.display = 'none';
             } else {
                 alert("Puhelimesi selain ei tue GPS-paikannusta.");
             }
         });
     }
-});
+};
 
 function paivitaReaaliaikainenSijainti(position) {
     const userLat = position.coords.latitude;
@@ -120,7 +84,6 @@ function paivitaReaaliaikainenSijainti(position) {
 
     if (gpsStatus) gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
 
-    // Päivitetään sininen sijaintipallo kartalle
     if (!userMarker) {
         userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#3182ce', fillOpacity: 0.15 }).addTo(map);
         userMarker = L.circleMarker([userLat, userLon], { radius: 8, color: '#ffffff', fillColor: '#3182ce', fillOpacity: 1, weight: 2 }).addTo(map);
@@ -135,7 +98,6 @@ function paivitaReaaliaikainenSijainti(position) {
     const etaisyys = laskeEtaisyys(userLat, userLon, kohde.lat, kohde.lon);
 
     if (etaisyys <= REAGOINTI_ETAISYYS) {
-        // PERILLÄ TOLPALLA
         if (infoCard) infoCard.classList.add('perilla');
         if (targetName) targetName.textContent = `📍 ${kohde.nimi}`;
         if (distanceTag) distanceTag.textContent = "OLET PERILLÄ!";
@@ -143,7 +105,7 @@ function paivitaReaaliaikainenSijainti(position) {
         
         if (!infoCard.dataset.halytetty || infoCard.dataset.halytetty != kohde.id) {
             if ("vibrate" in navigator) navigator.vibrate(200); 
-            if (pingSound) pingSound.play().catch(e => console.log("Äänentoistovirhe"));
+            if (pingSound) pingSound.play().catch(e => console.log("Äänivirhe"));
             infoCard.dataset.halytetty = kohde.id;
         }
 
@@ -154,7 +116,6 @@ function paivitaReaaliaikainenSijainti(position) {
         }, 8000);
 
     } else {
-        // MATKALLA TOLPALLE
         if (infoCard) infoCard.classList.remove('perilla');
         if (targetName) targetName.textContent = kohde.nimi;
         if (distanceTag) distanceTag.textContent = `${Math.round(etaisyys)} m`;
@@ -179,13 +140,8 @@ function laskeEtaisyys(lat1, lon1, lat2, lon2) {
 
 function virheGPS(err) {
     if (!gpsStatus) return;
-    if (err.code === 1) {
-        gpsStatus.textContent = "Sijaintivirhe: Salli sijaintiluvat selaimen asetuksista.";
-    } else if (err.code === 2) {
-        gpsStatus.textContent = "Sijaintivirhe: GPS-signaalia ei löydy. Mene ulos maastoon.";
-    } else if (err.code === 3) {
-        gpsStatus.textContent = "Sijaintivirhe: Paikannus aikakatkaistiin. Yritä uudelleen.";
-    } else {
-        gpsStatus.textContent = "Sijaintivirhe: Paikannus epäonnistui.";
-    }
+    if (err.code === 1) gpsStatus.textContent = "Sijaintivirhe: Salli sijaintiluvat asetuksista.";
+    else if (err.code === 2) gpsStatus.textContent = "Sijaintivirhe: GPS-signaalia ei löydy.";
+    else if (err.code === 3) gpsStatus.textContent = "Sijaintivirhe: Paikannus aikakatkaistiin.";
+    else gpsStatus.textContent = "Sijaintivirhe: Paikannus epäonnistui.";
 }
