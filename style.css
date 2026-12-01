@@ -1,145 +1,152 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    -webkit-tap-highlight-color: transparent;
+// 📍 REITTISI TOLPAT JA NIIDEN TARKAT KEMIN GPS-KOORDINAATIT (Pisteet 1-5)
+const tolpat = [
+    { id: 1, nimi: "Puhuri - 1. Piste", lat: 65.726890, lon: 24.565557, opastus: "Tervetuloa Puhuri-reitille! Nouda painot respasta ja valmistaudu." },
+    { id: 2, nimi: "Puhuri - 2. Piste", lat: 65.726330, lon: 24.557853, opastus: "Jatka matkaa eteenpäin reittiä pitkin." },
+    { id: 3, nimi: "Puhuri - 3. Piste", lat: 65.728006, lon: 24.554334, opastus: "Seuraa opasteita ja nauti merimaisemasta." },
+    { id: 4, nimi: "Puhuri - 4. Piste", lat: 65.730550, lon: 24.554471, opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia." },
+    { id: 5, nimi: "Puhuri - 5. Piste (Päätösrasti)", lat: 65.731766, lon: 24.551402, opastus: "Viimeinen rasti! Tämän jälkeen voit palauttaa painot respaan." }
+];
+
+let nykyinenTolppaIndex = 0;
+const REAGOINTI_ETAISYYS = 10;
+
+let map;
+let userMarker;
+let userCircle;
+let tolppaMarkerit = [];
+
+let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound;
+
+window.onload = () => {
+    startBtn = document.getElementById('start-gps-btn');
+    gpsStatus = document.getElementById('gps-status');
+    infoCard = document.getElementById('info-card');
+    targetName = document.getElementById('target-name');
+    distanceTag = document.getElementById('distance-tag');
+    targetDesc = document.getElementById('target-desc');
+    pingSound = document.getElementById('ping-sound');
+
+    try {
+        // Alustetaan kartta vakaaseen OpenStreetMap-standardiin
+        map = L.map('map', { zoomControl: true }).setView([65.726890, 24.565557], 14);
+        
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+        }).addTo(map);
+
+        // Asetetaan teidän antamat 5 reittipistettä kartalle
+        tolpat.forEach(tolppa => {
+            let m = L.marker([tolppa.lat, tolppa.lon]).addTo(map)
+                .bindPopup(`<b>${tolppa.nimi}</b>`);
+            tolppaMarkerit.push(m);
+        });
+
+        // Korjataan kartan palasiksi hajoaminen pakottamalla kokopäivitys heti latauksessa
+        setTimeout(() => { 
+            map.invalidateSize(); 
+        }, 300);
+
+        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Käynnistä GPS painikkeesta.";
+    } catch (e) {
+        console.error("Alustusvirhe:", e);
+        if (gpsStatus) gpsStatus.textContent = "Kartan latausvirhe. Päivitä sivu.";
+    }
+
+    if (startBtn) {
+        startBtn.addEventListener('click', () => {
+            startBtn.textContent = "KÄYNNISTETÄÄN...";
+            
+            if ("geolocation" in navigator) {
+                if (infoCard) infoCard.classList.remove('hidden');
+                
+                const ensimmainenKohde = tolpat[nykyinenTolppaIndex];
+                if (targetName) targetName.textContent = ensimmainenKohde.nimi;
+                if (targetDesc) targetDesc.textContent = ensimmainenKohde.opastus;
+
+                // Korjataan kartan koko uudestaan käyttöliittymän muuttuessa
+                setTimeout(() => { map.invalidateSize(); }, 100);
+
+                // Käynnistetään puhelimen GPS-seuranta
+                navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
+                    enableHighAccuracy: true,
+                    timeout: 20000,
+                    maximumAge: 0
+                });
+
+                startBtn.style.display = 'none';
+            } else {
+                alert("Puhelimesi selain ei tue GPS-paikannusta.");
+            }
+        });
+    }
+};
+
+function paivitaReaaliaikainenSijainti(position) {
+    const userLat = position.coords.latitude;
+    const userLon = position.coords.longitude;
+    const accuracy = position.coords.accuracy;
+
+    if (gpsStatus) gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
+
+    // Päivitetään käyttäjän oma sijaintipallo (Kemin sininen)
+    if (!userMarker) {
+        userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#003399', fillColor: '#003399', fillOpacity: 0.1, weight: 1 }).addTo(map);
+        userMarker = L.circleMarker([userLat, userLon], { radius: 7, color: '#ffffff', fillColor: '#003399', fillOpacity: 1, weight: 2 }).addTo(map);
+        map.setView([userLat, userLon], 15);
+    } else {
+        userMarker.setLatLng([userLat, userLon]);
+        userCircle.setLatLng([userLat, userLon]);
+        userCircle.setRadius(accuracy);
+    }
+
+    const kohde = tolpat[nykyinenTolppaIndex];
+    const etaisyys = laskeEtaisyys(userLat, userLon, kohde.lat, kohde.lon);
+
+    if (etaisyys <= REAGOINTI_ETAISYYS) {
+        if (infoCard) infoCard.classList.add('perilla');
+        if (targetName) targetName.textContent = `📍 ${kohde.nimi}`;
+        if (distanceTag) distanceTag.textContent = "PERILLÄ!";
+        if (targetDesc) targetDesc.innerHTML = "<strong>🏋️ Katso tämän rastin treeniliikkeet fyysisestä tolpasta edessäsi!</strong>";
+        
+        if (!infoCard.dataset.halytetty || infoCard.dataset.halytetty != kohde.id) {
+            if ("vibrate" in navigator) navigator.vibrate(200); 
+            if (pingSound) pingSound.play().catch(e => console.log("Äänivirhe"));
+            infoCard.dataset.halytetty = kohde.id;
+        }
+
+        setTimeout(() => {
+            if (nykyinenTolppaIndex < tolpat.length - 1) {
+                nykyinenTolppaIndex++;
+            }
+        }, 8000);
+
+    } else {
+        if (infoCard) infoCard.classList.remove('perilla');
+        if (targetName) targetName.textContent = kohde.nimi;
+        if (distanceTag) distanceTag.textContent = `${Math.round(etaisyys)}`;
+        if (targetDesc) targetDesc.textContent = kohde.opastus;
+    }
 }
 
-body, html {
-    width: 100%;
-    min-height: 100vh;
-    background-color: #f4f6f9;
-    color: #1a202c;
-    display: flex;
-    justify-content: center;
-    padding: 12px;
+function laskeEtaisyys(lat1, lon1, lat2, lon2) {
+    const R = 6371e3;
+    const phi1 = lat1 * Math.PI / 180;
+    const phi2 = lat2 * Math.PI / 180;
+    const deltaPhi = (lat2 - lat1) * Math.PI / 180;
+    const deltaLambda = (lon2 - lon1) * Math.PI / 180;
+
+    const a = Math.sin(deltaPhi / 2) * Math.sin(deltaPhi / 2) +
+              Math.cos(phi1) * Math.cos(phi2) *
+              Math.sin(deltaLambda / 2) * Math.sin(deltaLambda / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    return R * c;
 }
 
-#app {
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-/* Selkeä paneelimuotoilu Kemin väreillä */
-.kemi-panel {
-    background-color: #ffffff;
-    border: 2px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 16px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    width: 100%;
-}
-
-header {
-    text-align: center;
-    border-top: 6px solid #003399; /* Kemin virallinen syvä sininen */
-}
-
-header h1 {
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: #003399;
-}
-
-#gps-status {
-    font-size: 0.85rem;
-    color: #4a5568;
-    font-weight: 600;
-    margin-top: 4px;
-}
-
-/* Karttasäiliön pakotetut mitat, jotta palaset pysyvät kasassa */
-#map-container {
-    padding: 0 !important;
-    overflow: hidden;
-    height: 280px;
-    position: relative;
-}
-
-#map {
-    width: 100% !important;
-    height: 100% !important;
-}
-
-/* Kemin sininen painike */
-.kemi-btn {
-    background-color: #003399;
-    color: #ffffff;
-    border: none;
-    padding: 16px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    border-radius: 16px;
-    cursor: pointer;
-    width: 100%;
-    box-shadow: 0 4px 12px rgba(0, 51, 153, 0.2);
-    transition: background-color 0.2s ease;
-}
-
-.kemi-btn:active {
-    background-color: #002266;
-}
-
-.card-header {
-    margin-bottom: 12px;
-}
-
-.badge {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #003399;
-    letter-spacing: 0.05em;
-}
-
-#target-name {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #1a202c;
-    margin-top: 2px;
-}
-
-.metrics-area {
-    background-color: #f7fafc;
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 12px;
-    text-align: center;
-    border: 1px solid #edf2f7;
-}
-
-#distance-tag {
-    font-size: 3rem;
-    font-weight: 800;
-    color: #003399;
-}
-
-.unit {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #718096;
-    margin-left: 4px;
-}
-
-.instruction-box p {
-    font-size: 0.95rem;
-    color: #4a5568;
-    line-height: 1.5;
-}
-
-.hidden {
-    display: none !important;
-}
-
-/* Kun ollaan perillä tolpalla - Muuttuu raikkaan vihreäksi */
-.perilla {
-    border-color: #38a169 !important;
-    background-color: #f0fff4 !important;
-}
-
-.perilla .badge, .perilla #distance-tag {
-    color: #38a169;
+function virheGPS(err) {
+    if (!gpsStatus) return;
+    if (err.code === 1) gpsStatus.textContent = "Sijaintivirhe: Salli sijaintiluvat asetuksista.";
+    else if (err.code === 2) gpsStatus.textContent = "Sijaintivirhe: GPS-signaalia ei löydy.";
+    else if (err.code === 3) gpsStatus.textContent = "Sijaintivirhe: Paikannus aikakatkaistiin.";
+    else gpsStatus.textContent = "Sijaintivirhe: Paikannus epäonnistui.";
 }
