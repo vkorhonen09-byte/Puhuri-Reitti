@@ -5,56 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Treenireitti Puhuri</title>
     
-    <!-- Google Fonts: Moderni fontti -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Evästeetön kävijäseuranta -->
+    <script defer src="https://umami.is" data-website-id="auto"></script>
 
     <!-- Leaflet.js-karttakirjasto -->
     <link rel="stylesheet" href="https://jsdelivr.net" />
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://jsdelivr.net"></script>
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="app">
-        <!-- Yläpalkki -->
-        <header class="app-panel">
-            <div class="logo-area">
-                <span class="ice-dot"></span>
-                <h1>PUHURI</h1>
-            </div>
-            <div id="gps-status" class="status-text">Ladataan karttaa...</div>
+        <!-- Yläpalkki Kemin sinisellä -->
+        <header class="kemi-panel">
+            <h1>🏰 Treenireitti Puhuri</h1>
+            <p id="gps-status">Odotetaan aloitusta...</p>
         </header>
 
-        <!-- KARTTA-ALUE (Rajattu, toimii aina) -->
-        <div id="map-container" class="app-panel">
+        <!-- KARTTA-ALUE (Toimii varmasti, kun se on omassa laatikossaan) -->
+        <div id="map-container" class="kemi-panel">
             <div id="map"></div>
         </div>
 
-        <!-- Alaosan kohdekortti -->
         <main>
             <!-- Aloituspainike -->
-            <button id="start-gps-btn" class="main-action-btn">
-                ⚡ KÄYNNISTÄ REITTI
-            </button>
+            <button id="start-gps-btn" class="kemi-btn">⚡ KÄYNNISTÄ REITTI</button>
 
-            <!-- Tieto-kortti -->
-            <div id="info-card" class="app-panel hidden">
+            <!-- Tieto-kortti (Alussa piilotettu) -->
+            <div id="info-card" class="kemi-panel hidden">
                 <div class="card-header">
                     <span class="badge">SEURAAVA KOHDE</span>
                     <h2 id="target-name">---</h2>
                 </div>
                 
                 <div class="metrics-area">
-                    <div class="metric-box">
-                        <span id="distance-tag">---</span>
-                        <span class="unit">metriä</span>
-                    </div>
+                    <span id="distance-tag">---</span>
+                    <span class="unit">metriä</span>
                 </div>
                 
                 <div class="instruction-box">
-                    <p id="target-desc">Haetaan reittiohjeita...</p>
+                    <p id="target-desc">Ladataan reittiohjeita...</p>
                 </div>
             </div>
         </main>
