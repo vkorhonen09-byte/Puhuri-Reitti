@@ -38,8 +38,29 @@ window.onload = () => {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        tolpat.forEach(tolppa => {
-            let m = L.marker([tolppa.lat, tolppa.lon]).addTo(map)
+        // MUUTETTU: Piirretään reittipisteet kartalle selkeinä Kemin sinisinä numeropalloina oletusnuppien sijaan
+        tolpat.forEach((tolppa, index) => {
+            let numeroIkoni = L.divIcon({
+                className: 'kemi-marker',
+                html: `<div style="
+                    background-color: #003399; 
+                    color: white; 
+                    width: 28px; 
+                    height: 28px; 
+                    border-radius: 50%; 
+                    display: flex; 
+                    align-items: center; 
+                    justify-content: center; 
+                    font-weight: bold; 
+                    font-size: 14px; 
+                    border: 2px solid white; 
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+                ">${index + 1}</div>`,
+                iconSize:,
+                iconAnchor: [14, 14]
+            });
+
+            let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
                 .bindPopup(`<b>${tolppa.nimi}</b>`);
             tolppaMarkerit.push(m);
         });
@@ -121,9 +142,11 @@ function paivitaReaaliaikainenSijainti(position) {
 
     } else {
         if (infoCard) infoCard.classList.remove('perilla');
-        if (targetName) targetName.textContent = kohde.nimi;
-        if (distanceTag) distanceTag.textContent = `${Math.round(etaisyys)} m`;
-        if (targetDesc) targetDesc.textContent = kohde.opastus;
+        {
+            if (targetName) targetName.textContent = kohde.nimi;
+            if (distanceTag) distanceTag.textContent = `${Math.round(etaisyys)} m`;
+            if (targetDesc) targetDesc.textContent = kohde.opastus;
+        }
     }
 }
 
