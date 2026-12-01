@@ -1,5 +1,5 @@
 :root {
-    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-bg: rgba(255, 255, 255, 0.88);
     --glass-blur: blur(12px);
     --glass-border: rgba(255, 255, 255, 0.6);
     --text-dark: #0f172a;
@@ -25,14 +25,14 @@ body, html {
     background-color: #f1f5f9;
 }
 
-/* KORJAUS: Pakotetaan kartta täyttämään koko ruutu oikeassa tasossa */
+/* Kartta täyttää koko ruudun taustalla */
 #map {
     position: absolute;
     top: 0;
     left: 0;
     width: 100vw !important;
     height: 100vh !important;
-    z-index: 0 !important; /* Kartta kaiken alle */
+    z-index: 0 !important;
 }
 
 /* Käyttöliittymäkerros kartan päällä */
@@ -42,8 +42,8 @@ body, html {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 10; /* Käyttöliittymä kartan päälle */
-    pointer-events: none; /* Sallii kartan liikuttamisen läpi */
+    z-index: 10;
+    pointer-events: none;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
