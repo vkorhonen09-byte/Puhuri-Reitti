@@ -56,8 +56,8 @@ window.onload = () => {
                     border: 2px solid white; 
                     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
                 ">${index + 1}</div>`,
-                iconSize:,    // Korjattu: annettu oikeat mitat palloille
-                iconAnchor: [14, 14]   // Korjattu: ankkuroitu pallo keskipisteestään koordinaattiin
+                iconSize:,
+                iconAnchor: [14, 14]
             });
 
             let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
@@ -163,7 +163,6 @@ function laskeEtaisyys(lat1, lon1, lat2, lon2) {
     return R * c;
 }
 
-// Tarkka GPS-virheenkuuntelija
 function virheGPS(err) {
     if (!gpsStatus) return;
     if (err.code === 1) gpsStatus.textContent = "Sijaintivirhe: Salli sijaintiluvat asetuksista.";
