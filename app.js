@@ -38,15 +38,15 @@ window.onload = () => {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // Piirretään reittipisteet kartalle selkeinä Kemin sinisinä numeropalloina
+        // Piirretään reittipisteet kartalle selkeinä numeropalloina lennosta
         tolpat.forEach((tolppa, index) => {
             let numeroIkoni = L.divIcon({
                 className: 'kemi-marker',
                 html: `<div style="
                     background-color: #003399; 
                     color: white; 
-                    width: 28px; 
-                    height: 28px; 
+                    width: 30px; 
+                    height: 30px; 
                     border-radius: 50%; 
                     display: flex; 
                     align-items: center; 
@@ -55,9 +55,8 @@ window.onload = () => {
                     font-size: 14px; 
                     border: 2px solid white; 
                     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-                ">${index + 1}</div>`,
-                iconSize:,
-                iconAnchor: [14, 14]
+                    transform: translate(-15px, -15px);
+                ">${index + 1}</div>`
             });
 
             let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
