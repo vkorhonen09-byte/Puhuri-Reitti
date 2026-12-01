@@ -16,7 +16,6 @@ let tolppaMarkerit = [];
 
 let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound;
 
-// KORJAUS: Alustetaan kaikki vasta kun KOKO IKKUNA ja CSS on täysin valmis
 window.onload = () => {
     startBtn = document.getElementById('start-gps-btn');
     gpsStatus = document.getElementById('gps-status');
@@ -27,24 +26,26 @@ window.onload = () => {
     pingSound = document.getElementById('ping-sound');
 
     try {
-        // Luodaan kartta
-        map = L.map('map').setView([65.726890, 24.565557], 15);
+        // Alustetaan kartta Puhurin 1. pisteeseen
+        map = L.map('map', { zoomControl: true }).setView([65.726890, 24.565557], 15);
         
+        // Käytetään laadukasta ja selkeää karttapohjaa
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
+        // Asetetaan reittipisteet kartalle
         tolpat.forEach(tolppa => {
             let m = L.marker([tolppa.lat, tolppa.lon]).addTo(map)
                 .bindPopup(`<b>${tolppa.nimi}</b>`);
             tolppaMarkerit.push(m);
         });
 
-        // Korjataan kokobugi heti latauksessa
-        setTimeout(() => { map.invalidateSize(); }, 300);
+        // Pakotetaan kartan oikea koko piirrossa
+        setTimeout(() => { map.invalidateSize(); }, 400);
 
-        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Paina käynnistääksesi Puhuri.";
+        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Käynnistä GPS.";
     } catch (e) {
         console.error("Alustusvirhe:", e);
         if (gpsStatus) gpsStatus.textContent = "Kartan latausvirhe. Päivitä sivu.";
@@ -52,7 +53,7 @@ window.onload = () => {
 
     if (startBtn) {
         startBtn.addEventListener('click', () => {
-            startBtn.textContent = "🔄 Käynnistetään GPS...";
+            startBtn.textContent = "KÄYNNISTETÄÄN...";
             
             if ("geolocation" in navigator) {
                 if (infoCard) infoCard.classList.remove('hidden');
@@ -63,9 +64,10 @@ window.onload = () => {
 
                 setTimeout(() => { map.invalidateSize(); }, 200);
 
+                // Käynnistetään puhelimen GPS-seuranta
                 navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
                     enableHighAccuracy: true,
-                    timeout: 15000,
+                    timeout: 20000,
                     maximumAge: 0
                 });
 
@@ -82,11 +84,12 @@ function paivitaReaaliaikainenSijainti(position) {
     const userLon = position.coords.longitude;
     const accuracy = position.coords.accuracy;
 
-    if (gpsStatus) gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
+    if (gpsStatus) gpsStatus.textContent = `GPS käytössä (tarkkuus: ${Math.round(accuracy)}m)`;
 
+    // Päivitetään käyttäjän sijaintipallo tyylikkäällä neon-sinisellä värillä
     if (!userMarker) {
-        userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#3182ce', fillOpacity: 0.15 }).addTo(map);
-        userMarker = L.circleMarker([userLat, userLon], { radius: 8, color: '#ffffff', fillColor: '#3182ce', fillOpacity: 1, weight: 2 }).addTo(map);
+        userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#0ea5e9', fillColor: '#0ea5e9', fillOpacity: 0.1, weight: 1 }).addTo(map);
+        userMarker = L.circleMarker([userLat, userLon], { radius: 7, color: '#ffffff', fillColor: '#0ea5e9', fillOpacity: 1, weight: 2.5 }).addTo(map);
         map.setView([userLat, userLon], 16);
     } else {
         userMarker.setLatLng([userLat, userLon]);
@@ -100,8 +103,8 @@ function paivitaReaaliaikainenSijainti(position) {
     if (etaisyys <= REAGOINTI_ETAISYYS) {
         if (infoCard) infoCard.classList.add('perilla');
         if (targetName) targetName.textContent = `📍 ${kohde.nimi}`;
-        if (distanceTag) distanceTag.textContent = "OLET PERILLÄ!";
-        if (targetDesc) targetDesc.innerHTML = "<strong>🏋️ Katso tämän rastin treeniliikkeet ja ohjeet fyysisestä tolpasta edessäsi!</strong>";
+        if (distanceTag) distanceTag.textContent = "GO!";
+        if (targetDesc) targetDesc.innerHTML = "<strong>🏋️ Katso tämän rastin treeniliikkeet ja suoritusohjeet fyysisestä tolpasta edessäsi!</strong>";
         
         if (!infoCard.dataset.halytetty || infoCard.dataset.halytetty != kohde.id) {
             if ("vibrate" in navigator) navigator.vibrate(200); 
@@ -118,7 +121,7 @@ function paivitaReaaliaikainenSijainti(position) {
     } else {
         if (infoCard) infoCard.classList.remove('perilla');
         if (targetName) targetName.textContent = kohde.nimi;
-        if (distanceTag) distanceTag.textContent = `${Math.round(etaisyys)} m`;
+        if (distanceTag) distanceTag.textContent = `${Math.round(etaisyys)}`;
         if (targetDesc) targetDesc.textContent = kohde.opastus;
     }
 }
