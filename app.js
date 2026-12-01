@@ -1,9 +1,12 @@
 const tolpat = [
-    { id: 1, nimi: "Puhuri - 1. Piste", lat: 65.726890, lon: 24.565557, opastus: "Tervetuloa Puhuri-reitille! Nouda painot respasta." },
+    { id: 1, nimi: "Puhuri - Lähtö", lat: 65.726890, lon: 24.565557, opastus: "Tervetuloa Puhuri-reitille! Nouda painot respasta." },
     { id: 2, nimi: "Puhuri - 2. Piste", lat: 65.726330, lon: 24.557853, opastus: "Jatka matkaa eteenpäin reittiä pitkin." },
     { id: 3, nimi: "Puhuri - 3. Piste", lat: 65.728006, lon: 24.554334, opastus: "Seuraa opasteita ja nauti merimaisemasta." },
-    { id: 4, nimi: "Puhuri - 4. Piste", lat: 65.730550, lon: 24.554471, opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia." },
-    { id: 5, nimi: "Puhuri - 5. Piste (Päätösrasti)", lat: 65.731766, lon: 24.551402, opastus: "Viimeinen rasti! Tämän jälkeen palauta painot respaan." }
+    { id: 4, nimi: "Puhuri - 4. Piste", lat: 65.729719, lon: 24.551507, opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia." },
+    { id: 5, nimi: "Puhuri - 5. Piste", lat: 65.731804, lon: 24.551622, opastus: "Matka jatkuu eteenpäin, seuraa karttaa." },
+    { id: 6, nimi: "Puhuri - 6. Piste", lat: 65.730488, lon: 24.554391, opastus: "Kierros jatkuu kohti Sauvosaaren urheilupuistoa." },
+    { id: 7, nimi: "Puhuri - 7. Piste", lat: 65.727770, lon: 24.558873, opastus: "Lähestytään loppua, suuntaa kohti maalia." },
+    { id: 8, nimi: "Puhuri - Maali", lat: 65.727026, lon: 24.565439, opastus: "Olet saapunut maaliin! Palauta painot respaan." }
 ];
 
 let nykyinenTolppaIndex = 0;
@@ -84,9 +87,10 @@ function paivitaReaaliaikainenSijainti(position) {
 
     if (gpsStatus) gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
 
+    // Sijaintipallon ja ympyrän väriksi vaihdettu Kemin kaupungin virallinen sininen #003399
     if (!userMarker) {
-        userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#3182ce', fillOpacity: 0.15 }).addTo(map);
-        userMarker = L.circleMarker([userLat, userLon], { radius: 8, color: '#ffffff', fillColor: '#3182ce', fillOpacity: 1, weight: 2 }).addTo(map);
+        userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#003399', fillColor: '#003399', fillOpacity: 0.1, weight: 1 }).addTo(map);
+        userMarker = L.circleMarker([userLat, userLon], { radius: 7, color: '#ffffff', fillColor: '#003399', fillOpacity: 1, weight: 2.5 }).addTo(map);
         map.setView([userLat, userLon], 16);
     } else {
         userMarker.setLatLng([userLat, userLon]);
