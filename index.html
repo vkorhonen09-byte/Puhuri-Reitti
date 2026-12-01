@@ -5,45 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Treenireitti Puhuri</title>
     
-    <!-- Evästeetön ja ilmainen kävijäseuranta (Umami Analytics) -->
-    <script defer src="https://umami.is" data-website-id="auto"></script>
-
-    <!-- Ladataan Leaflet.js-karttakirjaston tyylit netistä -->
+    <!-- Ladataan Leaflet.js-tyylit -->
     <link rel="stylesheet" href="https://unpkg.com" />
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="app">
-        <header>
-            <h1>🏰 Treenireitti Puhuri</h1>
+
+    <!-- KOKO NÄYTÖN KARTTA TAUSTALLA -->
+    <div id="map"></div>
+
+    <!-- SOVELLUKSEN KÄYTTÖLIITTYMÄ-KERROS KARTAN PÄÄLLÄ -->
+    <div id="app-overlay">
+        <header class="glass-panel">
+            <h1>Treenireitti Puhuri</h1>
+            <p id="gps-status">GPS odottaa käynnistystä...</p>
         </header>
 
         <main>
-            <!-- Painike GPS-seurannan käynnistämiseen -->
-            <div class="card status-card">
-                <button id="start-gps-btn">🔄 Käynnistä GPS & Kartta</button>
-                <p id="gps-status">GPS odottaa käynnistystä...</p>
-            </div>
+            <!-- Aloitusnappi kelluu alussa keskellä/alhaalla -->
+            <button id="start-gps-btn" class="action-btn">🔄 Käynnistä reitti</button>
 
-            <!-- REAALIAIKAINEN KARTTA -->
-            <div id="map-container" class="card">
-                <div id="map"></div>
-            </div>
-
-            <!-- Kohdekortti, joka ohjaa käyttäjää etäisyyden mukaan -->
-            <div class="card target-card" id="info-card">
-                <h2>Seuraava kohde</h2>
-                <h3 id="target-name">Ei aktiivista kohdetta</h3>
-                <div id="distance-tag">--- m</div>
-                <p id="target-desc">Salli GPS-paikannus nähdäksesi etäisyyden.</p>
+            <!-- Kohdekortti, joka mukautuu tilanteeseen -->
+            <div id="info-card" class="glass-panel hidden">
+                <div class="panel-header">
+                    <span class="status-badge">Seuraava kohde</span>
+                    <h2 id="target-name">---</h2>
+                </div>
+                
+                <div class="distance-display">
+                    <span id="distance-tag">---</span>
+                </div>
+                
+                <p id="target-desc">Ladataan reittiohjeita...</p>
             </div>
         </main>
     </div>
 
-    <!-- Äänimerkki, joka laukeaa tolpan läheisyydessä -->
+    <!-- Äänimerkki -->
     <audio id="ping-sound" src="https://google.com" preload="auto"></audio>
 
-    <!-- Karttaohjelmiston tarvitsemat skriptit -->
     <script src="https://unpkg.com"></script>
     <script src="app.js"></script>
 </body>
