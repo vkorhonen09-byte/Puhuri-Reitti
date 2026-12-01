@@ -24,7 +24,7 @@ body, html {
     gap: 12px;
 }
 
-/* Kemin kaupungin teeman mukainen selkeä paneeli */
+/* Selkeä paneelimuotoilu Kemin väreillä */
 .kemi-panel {
     background-color: #ffffff;
     border: 2px solid #e2e8f0;
@@ -36,7 +36,7 @@ body, html {
 
 header {
     text-align: center;
-    border-top: 6px solid #003399; /* Kemin virallinen sininen korostus */
+    border-top: 6px solid #003399; /* Kemin virallinen syvä sininen */
 }
 
 header h1 {
@@ -45,14 +45,14 @@ header h1 {
     color: #003399;
 }
 
-.status-text, #gps-status {
+#gps-status {
     font-size: 0.85rem;
     color: #4a5568;
     font-weight: 600;
     margin-top: 4px;
 }
 
-/* Korjaus: Karttasäiliölle kiinteät koot ja overflow, jotta palaset pysyvät kasassa */
+/* Karttasäiliön pakotetut mitat, jotta palaset pysyvät kasassa */
 #map-container {
     padding: 0 !important;
     overflow: hidden;
@@ -65,7 +65,7 @@ header h1 {
     height: 100% !important;
 }
 
-/* Kemin sininen toimintapainike */
+/* Kemin sininen painike */
 .kemi-btn {
     background-color: #003399;
     color: #ffffff;
@@ -134,7 +134,7 @@ header h1 {
     display: none !important;
 }
 
-/* Kun ollaan perillä tolpalla - Muuttuu tyylikkään vihreäksi */
+/* Kun ollaan perillä tolpalla - Muuttuu raikkaan vihreäksi */
 .perilla {
     border-color: #38a169 !important;
     background-color: #f0fff4 !important;
