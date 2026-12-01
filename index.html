@@ -2,46 +2,61 @@
 <html lang="fi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Treenireitti Puhuri</title>
     
-    <!-- Evästeetön ja ilmainen kävijäseuranta (Umami Analytics) -->
-    <script defer src="https://umami.is" data-website-id="auto"></script>
+    <!-- Google Fonts: Moderni, sporttinen fontti -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Leaflet.js-karttakirjaston viralliset ja vakaat CDN-linkit -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Leaflet.js-karttakirjasto -->
+    <link rel="stylesheet" href="https://jsdelivr.net" />
+    <script src="https://jsdelivr.net"></script>
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- KARTTA ALUSTETAAN TÄHÄN -->
+    <!-- KARTTA TAUSTALLA -->
     <div id="map"></div>
 
-    <!-- SOVELLUKSEN KÄYTTÖLIITTYMÄ-KERROS KARTAN PÄÄLLÄ -->
+    <!-- MODERNIT KÄYTTÖLIITTYMÄELEMENTIT -->
     <div id="app-overlay">
-        <header class="glass-panel">
-            <h1>Treenireitti Puhuri</h1>
-            <p id="gps-status">Ladataan karttaa...</p>
+        
+        <!-- Yläpalkki -->
+        <header class="blur-panel">
+            <div class="logo-area">
+                <span class="ice-dot"></span>
+                <h1>PUHURI</h1>
+            </div>
+            <div id="gps-status" class="status-text">Valmiina aloitukseen</div>
         </header>
 
+        <!-- Alaosan toimintatila -->
         <main>
-            <!-- Aloitusnappi kelluu alussa keskellä/alhaalla -->
-            <button id="start-gps-btn" class="action-btn">🔄 Käynnistä reitti</button>
+            <!-- Aloitusnappi keskellä/alhaalla alussa -->
+            <button id="start-gps-btn" class="main-action-btn">
+                <span class="btn-icon">⚡</span> KÄYNNISTÄ REITTI
+            </button>
 
-            <!-- Kohdekortti, joka on aluksi piilotettu (hidden) -->
-            <div id="info-card" class="glass-panel hidden">
-                <div class="panel-header">
-                    <span class="status-badge">Seuraava kohde</span>
+            <!-- Virtaviivainen kohdekortti (Alussa piilotettu) -->
+            <div id="info-card" class="blur-panel hidden">
+                <div class="card-header">
+                    <span class="badge">SEURAAVA KOHDE</span>
                     <h2 id="target-name">---</h2>
                 </div>
                 
-                <div class="distance-display">
-                    <span id="distance-tag">---</span>
+                <div class="metrics-area">
+                    <div class="metric-box">
+                        <span id="distance-tag">---</span>
+                        <span class="unit">metriä</span>
+                    </div>
                 </div>
                 
-                <p id="target-desc">Ladataan reittiohjeita...</p>
+                <div class="instruction-box">
+                    <p id="target-desc">Haetaan reittiohjeita...</p>
+                </div>
             </div>
         </main>
     </div>
@@ -49,7 +64,6 @@
     <!-- Äänimerkki -->
     <audio id="ping-sound" src="https://google.com" preload="auto"></audio>
 
-    <!-- Oma sovelluskoodi ladataan vasta kun kaikki HTML-elementit ja Leaflet ovat valmiina -->
     <script src="app.js"></script>
 </body>
 </html>
