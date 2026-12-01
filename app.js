@@ -53,57 +53,50 @@ const distanceTag = document.getElementById('distance-tag');
 const targetDesc = document.getElementById('target-desc');
 const pingSound = document.getElementById('ping-sound');
 
-// Alustetaan karttanäkymä heti taustalle, kun sivu latautuu
-document.addEventListener("DOMContentLoaded", () => {
-    // Keskitetään kartta aluksi Puhurin 1. pisteeseen Kemiin
-    map = L.map('map').setView([65.726890, 24.565557], 15);
-    
-    // Ladataan OpenStreetMap-karttaruudut
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap'
-    }).addTo(map);
-
-    // Piirretään kaikki 5 punaista tolppaa valmiiksi kartalle merkkiääniksi
-    tolpat.forEach(tolppa => {
-        let m = L.marker([tolppa.lat, tolppa.lon]).addTo(map)
-            .bindPopup(`<b>${tolppa.nimi}</b>`);
-        tolppaMarkerit.push(m);
-    });
-});
-
-// Käynnistetään paikkatietoseuranta, kun nappia painetaan
+// Käynnistetään KARTTA JA GPS, kun nappia painetaan
 startBtn.addEventListener('click', () => {
-    if ("geolocation" in navigator) {
-        startBtn.textContent = "🔄 Paikannetaan...";
+    startBtn.textContent = "🔄 Alustetaan...";
+    
+    // 1. Alustetaan Leaflet-kartta heti
+    try {
+        map = L.map('map').setView([65.726890, 24.565557], 15);
         
-        // Suoritetaan pienellä viiveellä, jotta CSS ehtii mukaan ja kartta tajuaa oikean kokonsa
-        setTimeout(() => {
-            try {
-                map.invalidateSize();
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
 
-                // Tuodaan lasikortti näkyviin
-                if (infoCard) {
-                    infoCard.classList.remove('hidden');
-                }
+        // Piirretään tolpat kartalle
+        tolpat.forEach(tolppa => {
+            let m = L.marker([tolppa.lat, tolppa.lon]).addTo(map)
+                .bindPopup(`<b>${tolppa.nimi}</b>`);
+            tolppaMarkerit.push(m);
+        });
 
-                // Käynnistetään reaaliaikainen GPS-seuranta
-                navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
-                    enableHighAccuracy: true,
-                    maximumAge: 0
-                });
+        // Pakotetaan kartta piirtymään oikein
+        setTimeout(() => { map.invalidateSize(); }, 200);
 
-                startBtn.style.display = 'none'; // Piilotetaan aloitusnappi
-                gpsStatus.textContent = "GPS ja kartta valmiina. Haetaan sijaintia...";
+    } catch (e) {
+        console.error("Karttavirhe:", e);
+        gpsStatus.textContent = "Kartan alustus epäonnistui.";
+        return;
+    }
 
-            } catch (error) {
-                console.error("Kartan käynnistysvirhe:", error);
-                gpsStatus.textContent = "Virhe seurannan alustuksessa.";
-            }
-        }, 300);
+    // 2. Käynnistetään puhelimen GPS-seuranta
+    if ("geolocation" in navigator) {
+        // Tuodaan lasinen tietokortti näkyviin
+        if (infoCard) infoCard.classList.remove('hidden');
 
+        navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
+            enableHighAccuracy: true, // Pakottaa puhelimen käyttämään tarkinta GPS:ää
+            timeout: 10000,           // Odotetaan signaalia max 10 sekuntia
+            maximumAge: 0
+        });
+
+        startBtn.style.display = 'none'; // Piilotetaan aloitusnappi
+        gpsStatus.textContent = "Haetaan GPS-signaalia...";
     } else {
-        alert("Puhelimesi selain ei tue reaaliaikaista GPS-paikannusta.");
+        alert("Puhelimesi selain ei tue GPS-paikannusta.");
     }
 });
 
@@ -114,12 +107,10 @@ function paivitaReaaliaikainenSijainti(position) {
 
     gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
 
-    // Päivitetään käyttäjän oma sijainti (sininen pallo ja tarkkuusympyrä) kartalle
+    // Päivitetään käyttäjän oma sijainti (sininen pallo) kartalle
     if (!userMarker) {
         userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#3182ce', fillOpacity: 0.15 }).addTo(map);
         userMarker = L.circleMarker([userLat, userLon], { radius: 8, color: '#ffffff', fillColor: '#3182ce', fillOpacity: 1, weight: 2 }).addTo(map);
-        
-        // Keskitetään kartta käyttäjään ensimmäisellä paikannuskerralla
         map.setView([userLat, userLon], 16);
     } else {
         userMarker.setLatLng([userLat, userLon]);
@@ -128,8 +119,6 @@ function paivitaReaaliaikainenSijainti(position) {
     }
 
     const kohde = tolpat[nykyinenTolppaIndex];
-    
-    // Lasketaan matka puhelimen ja kohdetolpan välillä
     const etaisyys = laskeEtaisyys(userLat, userLon, kohde.lat, kohde.lon);
 
     if (etaisyys <= REAGOINTI_ETAISYYS) {
@@ -139,14 +128,12 @@ function paivitaReaaliaikainenSijainti(position) {
         distanceTag.textContent = "OLET PERILLÄ!";
         targetDesc.innerHTML = "<strong>🏋️ Katso tämän rastin treeniliikkeet ja ohjeet fyysisestä tolpasta edessäsi!</strong>";
         
-        // Aktivoidaan tärinä ja ääni vain kerran per tolppa
         if (!infoCard.dataset.halytetty || infoCard.dataset.halytetty != kohde.id) {
             if ("vibrate" in navigator) navigator.vibrate(200); 
-            pingSound.play().catch(e => console.log("Äänen toisto vaatii klikkauksen alussa."));
+            pingSound.play().catch(e => console.log("Äänen toisto vaatii klikkauksen."));
             infoCard.dataset.halytetty = kohde.id;
         }
 
-        // Siirretään kohdistus automaattisesti seuraavaan kohteeseen pienen viiveen jälkeen
         setTimeout(() => {
             if (nykyinenTolppaIndex < tolpat.length - 1) {
                 nykyinenTolppaIndex++;
@@ -162,9 +149,8 @@ function paivitaReaaliaikainenSijainti(position) {
     }
 }
 
-// Haversine-kaava etäisyyden laskemiseen kahden GPS-pisteen välillä
 function laskeEtaisyys(lat1, lon1, lat2, lon2) {
-    const R = 6371e3; // Maapallon säde metreissä
+    const R = 6371e3;
     const phi1 = lat1 * Math.PI / 180;
     const phi2 = lat2 * Math.PI / 180;
     const deltaPhi = (lat2 - lat1) * Math.PI / 180;
@@ -178,7 +164,15 @@ function laskeEtaisyys(lat1, lon1, lat2, lon2) {
     return R * c;
 }
 
+// Tarkka GPS-virheenkuuntelija
 function virheGPS(err) {
-    gpsStatus.textContent = `Sijaintivirhe. Varmistathan, että laitteen GPS on aktiivinen.`;
-    console.warn(`GPS-virhe: ${err.message}`);
+    if (err.code === 1) {
+        gpsStatus.textContent = "Sijaintivirhe: Salli sijaintiluvat puhelimesi selaimen asetuksista.";
+    } else if (err.code === 2) {
+        gpsStatus.textContent = "Sijaintivirhe: GPS-signaalia ei löydy (mene ulos tai ikkunan lähelle).";
+    } else if (err.code === 3) {
+        gpsStatus.textContent = "Sijaintivirhe: GPS-haku aikakatkaistiin. Yritä uudelleen.";
+    } else {
+        gpsStatus.textContent = "Sijaintivirhe: Paikannus epäonnistui.";
+    }
 }
