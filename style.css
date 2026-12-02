@@ -1,11 +1,10 @@
 :root {
-    --kemi-sininen: #003399; /* Kemin kaupungin virallinen sininen */
+    --kemi-sininen: #003399; /* Kemin kaupungin virallinen syvä sininen */
     --kemi-vaalea: #ffffff;
     --text-dark: #0f172a;
     --text-muted: #475569;
-    --brand-blue: var(--kemi-sininen);
-    --brand-gradient: linear-gradient(135deg, #0044cc 0%, #002266 100%);
-    --shadow-heavy: 0 10px 25px rgba(0, 0, 0, 0.15);
+    --success-border: #22c55e;
+    --shadow-main: 0 10px 25px rgba(0, 0, 0, 0.12);
 }
 
 * {
@@ -23,7 +22,7 @@ body, html {
     background-color: #f1f5f9;
 }
 
-/* Pakotetaan kartta täyttämään koko ruutu oikeassa tasossa */
+/* Koko näytön kartta taustalla ilman prosessoria kuormittavia suodattimia */
 #map {
     position: absolute;
     top: 0;
@@ -33,7 +32,7 @@ body, html {
     z-index: 0 !important;
 }
 
-/* Käyttöliittymäkerros kartan päällä */
+/* Käyttöliittymäkerros asettuu puhtaasti kartan päälle */
 #app-overlay {
     position: absolute;
     top: 0;
@@ -41,46 +40,50 @@ body, html {
     width: 100%;
     height: 100%;
     z-index: 10;
-    pointer-events: none;
+    pointer-events: none; /* Karttaa voi ohjata ja liikuttaa paneelien ohi */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 16px;
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
+/* Palautetaan kosketustapahtumat vain nappeihin ja infolaatikoihin */
 .glass-panel, button {
     pointer-events: auto;
 }
 
-/* Kevyt Kemi-teemainen paneeli ilman raskaita suodattimia */
+/* Kevyt, tasainen ja erittäin tyylikäs valkoinen Kemi-paneeli */
 .glass-panel {
     background: var(--kemi-vaalea);
     border: 2px solid #e2e8f0;
     border-radius: 24px;
     padding: 18px;
-    box-shadow: var(--shadow-heavy);
+    box-shadow: var(--shadow-main);
     transition: all 0.4s ease;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
 }
 
 header {
     text-align: center;
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-    border-top: 5px solid var(--kemi-sininen);
+    border-top: 5px solid var(--kemi-sininen); /* Kemin brändivärikorostus */
 }
 
 header h1 {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 800;
     color: var(--kemi-sininen);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
+    margin-top: 4px;
 }
 
 #gps-status {
     font-size: 0.8rem;
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 600;
     margin-top: 2px;
 }
 
@@ -91,11 +94,11 @@ main {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-bottom: env(safe-area-inset-bottom, 10px);
 }
 
+/* Kemin virallisen teeman mukainen vahva toimintapainike */
 .action-btn {
-    background: var(--brand-gradient);
+    background-color: var(--kemi-sininen);
     color: white;
     border: none;
     padding: 18px;
@@ -103,12 +106,15 @@ main {
     font-weight: 700;
     border-radius: 20px;
     cursor: pointer;
-    box-shadow: 0 6px 15px rgba(0, 51, 153, 0.3);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    box-shadow: 0 6px 16px rgba(0, 51, 153, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    letter-spacing: 0.02em;
 }
 
 .action-btn:active {
     transform: scale(0.97);
+    background-color: #002266;
 }
 
 .panel-header {
@@ -119,32 +125,33 @@ main {
 }
 
 .status-badge {
-    background: rgba(0, 51, 153, 0.1);
+    background: rgba(0, 51, 153, 0.08);
     color: var(--kemi-sininen);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 100px;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
 }
 
 #target-name {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 800;
     color: var(--text-dark);
 }
 
 .distance-display {
-    margin: 2px 0;
+    margin: 4px 0;
     text-align: center;
 }
 
 #distance-tag {
-    font-size: 3.2rem;
+    font-size: 3.4rem;
     font-weight: 900;
     color: var(--kemi-sininen);
     letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
 }
 
 #target-desc {
@@ -157,10 +164,10 @@ main {
     display: none !important;
 }
 
+/* --- KUN KÄYTTÄJÄ ON SAAVUTTUNUT TOLPALLE --- */
 .perilla {
-    transform: translateY(-4px);
-    border-color: rgba(34, 197, 94, 0.6);
-    background-color: #f0fff4;
+    border-color: var(--success-border) !important;
+    background-color: #f0fff4 !important;
 }
 
 .perilla .status-badge {
@@ -172,11 +179,19 @@ main {
     color: #16a34a;
 }
 
+.perilla #target-desc {
+    color: #15803d;
+}
+
+/* Siirretään kartan vakionapit (zoom-painikkeet) yläpalkin alta vapaalle alueelle */
 .leaflet-top.leaflet-left {
-    top: 95px !important;
+    top: 100px !important;
     left: 16px !important;
 }
 .leaflet-bar {
     border: none !important;
-    box-shadow: var(--shadow-heavy) !important;
+    box-shadow: var(--shadow-main) !important;
+}
+.leaflet-bar a {
+    border-bottom: 1px solid #e2e8f0 !important;
 }
