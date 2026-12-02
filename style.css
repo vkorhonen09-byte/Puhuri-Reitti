@@ -1,6 +1,6 @@
 :root {
-    --kemi-sininen: #003399; /* Kemin kaupungin virallinen syvä sininen */
-    --kemi-vaalea: #ffffff;
+    --brand-sininen: #003399; /* Tyylikäs urheilullinen syvänsininen */
+    --paneeli-vaalea: #ffffff;
     --text-dark: #0f172a;
     --text-muted: #475569;
     --success-border: #22c55e;
@@ -52,9 +52,9 @@ body, html {
     pointer-events: auto;
 }
 
-/* Siisti valkoinen Kemi-paneeli ilman raskaita prosessoria kuormittavia suodattimia */
+/* Puhdas ja kevyt paneeli ilman raskaita prosessoria kuormittavia suodattimia */
 .glass-panel {
-    background: var(--kemi-vaalea);
+    background: var(--paneeli-vaalea);
     border: 2px solid #e2e8f0;
     border-radius: 24px;
     padding: 18px;
@@ -67,13 +67,16 @@ body, html {
 
 header {
     text-align: center;
-    border-top: 5px solid var(--kemi-sininen);
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    border-top: 5px solid var(--brand-sininen);
 }
 
 header h1 {
     font-size: 1.4rem;
     font-weight: 800;
-    color: var(--kemi-sininen);
+    color: var(--brand-sininen);
     letter-spacing: -0.03em;
     margin-top: 4px;
 }
@@ -123,7 +126,7 @@ main {
 
 .status-badge {
     background: rgba(0, 51, 153, 0.1);
-    color: var(--kemi-sininen);
+    color: var(--brand-sininen);
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 10px;
@@ -146,7 +149,7 @@ main {
 #distance-tag {
     font-size: 3.2rem;
     font-weight: 900;
-    color: var(--kemi-sininen);
+    color: var(--brand-sininen);
     letter-spacing: -0.04em;
 }
 
@@ -160,8 +163,8 @@ main {
     display: none !important;
 }
 
-/* Perillä-tilan korostus */
 .perilla {
+    transform: translateY(-4px);
     border-color: var(--success-border) !important;
     background-color: #f0fff4 !important;
 }
