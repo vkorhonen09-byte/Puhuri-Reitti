@@ -18,34 +18,19 @@
 
     <!-- SOVELLUKSEN KÄYTTÖLIITTYMÄ-KERROS KARTAN PÄÄLLÄ -->
     <div id="app-overlay">
-        <header class="glass-panel" style="position: relative;">
+        <header class="glass-panel">
             <h1>🏰 Treenireitti Puhuri</h1>
             <p id="gps-status">Ladataan karttaa...</p>
-            <!-- KIELENVAIHTONAPPI YLÄPALKISSA -->
-            <button id="lang-btn" style="
-                position: absolute; 
-                top: 10px; 
-                right: 15px; 
-                background: #003399; 
-                color: white; 
-                border: 1px solid white; 
-                padding: 4px 8px; 
-                font-size: 12px; 
-                font-weight: bold; 
-                border-radius: 8px; 
-                cursor: pointer;
-                width: auto;
-            ">EN</button>
         </header>
 
         <main>
-            <!-- Aloitusnappi kelluu alussa -->
+            <!-- Aloitusnappi kelluu alussa keskellä/alhaalla -->
             <button id="start-gps-btn" class="action-btn">🔄 Käynnistä reitti</button>
 
             <!-- Kohdekortti, joka on alussa piilotettu (hidden) -->
             <div id="info-card" class="glass-panel hidden">
                 <div class="panel-header">
-                    <span class="status-badge" id="badge-text">Seuraava kohde</span>
+                    <span class="status-badge">Seuraava kohde</span>
                     <h2 id="target-name">---</h2>
                 </div>
                 
@@ -61,6 +46,7 @@
     <!-- Äänimerkki -->
     <audio id="ping-sound" src="https://google.com" preload="auto"></audio>
 
+    <!-- Oma sovelluskoodi ladataan vasta kun kaikki HTML-elementit ja Leaflet ovat valmiina -->
     <script src="app.js"></script>
 </body>
 </html>
