@@ -1,64 +1,12 @@
-// KÄÄNNÖSTEKSTIT SUOMEKSI JA ENGLANNIKSI
-const kielet = {
-    fi: {
-        langBtn: "EN",
-        karttaValmis: "Kartta valmis. Paina käynnistääksesi Puhuri.",
-        kaynnistetaan: "🔄 Käynnistetään GPS...",
-        gpsPaalla: "GPS päällä (tarkkuus: {acc}m)",
-        etsitaan: "Etsitään GPS-signaalia...",
-        perilla: "OLET PERILLÄ!",
-        perillaDesc: "<strong>🏋️ Katso tämän rastin treeniliikkeet ja ohjeet fyysisestä tolpasta edessäsi!</strong>",
-        seuraavaKohde: "Seuraava kohde",
-        metria: "m",
-        lupaVirhe: "Sijaintivirhe: Salli sijaintiluvat asetuksista.",
-        signaaliVirhe: "Sijaintivirhe: GPS-signaalia ei löydy.",
-        aikaVirhe: "Sijaintivirhe: Paikannus aikakatkaistiin.",
-        yleisVirhe: "Sijaintivirhe: Paikannus epäonnistui.",
-        opastus1: "Tervetuloa Puhuri-reitille! Nouda painot respasta.",
-        opastus2: "Jatka matkaa eteenpäin reittiä pitkin.",
-        opastus3: "Seuraa opasteita ja nauti merimaisemasta.",
-        opastus4: "Kierros jatkuu, siirry kohti seuraavaa rastia.",
-        opastus5: "Matka jatkuu eteenpäin, seuraa karttaa.",
-        opastus6: "Kierros jatkuu kohti Sauvosaaren urheilupuistoa.",
-        opastus7: "Lähestytään loppua, suuntaa kohti maalia.",
-        opastus8: "Olet saapunut maaliin! Palauta painot respaan."
-    },
-    en: {
-        langBtn: "FI",
-        karttaValmis: "Map ready. Press to start Puhuri route.",
-        kaynnistetaan: "🔄 Starting GPS...",
-        gpsPaalla: "GPS active (accuracy: {acc}m)",
-        etsitaan: "Searching for GPS signal...",
-        perilla: "YOU ARE HERE!",
-        perillaDesc: "<strong>🏋️ Check the exercises and instructions from the physical post in front of you!</strong>",
-        seuraavaKohde: "Next destination",
-        metria: "m",
-        lupaVirhe: "Location error: Please allow location permissions in settings.",
-        signaaliVirhe: "Location error: GPS signal not found.",
-        aikaVirhe: "Location error: Location request timed out.",
-        yleisVirhe: "Location error: Location failed.",
-        opastus1: "Welcome to Puhuri route! Pick up weights from the reception.",
-        opastus2: "Continue forward along the path.",
-        opastus3: "Follow the signs and enjoy the sea view.",
-        opastus4: "The loop continues, move towards the next post.",
-        opastus5: "The journey continues, follow the map.",
-        opastus6: "The loop continues towards Sauvosaari sports park.",
-        opastus7: "Approaching the end, head towards the finish line.",
-        opastus8: "You have arrived at the finish line! Return weights to reception."
-    }
-};
-
-let nykyinenKieli = "fi"; // Oletuskieli
-
 const tolpat = [
-    { id: 1, nimiFi: "Puhuri - Lähtö", nimiEn: "Puhuri - Start", lat: 65.726890, lon: 24.565557 },
-    { id: 2, nimiFi: "Puhuri - 2. Piste", nimiEn: "Puhuri - Post 2", lat: 65.726330, lon: 24.557853 },
-    { id: 3, nimiFi: "Puhuri - 3. Piste", nimiEn: "Puhuri - Post 3", lat: 65.728006, lon: 24.554334 },
-    { id: 4, nimiFi: "Puhuri - 4. Piste", nimiEn: "Puhuri - Post 4", lat: 65.729719, lon: 24.551507 },
-    { id: 5, nimiFi: "Puhuri - 5. Piste", nimiEn: "Puhuri - Post 5", lat: 65.731804, lon: 24.551622 },
-    { id: 6, nimiFi: "Puhuri - 6. Piste", nimiEn: "Puhuri - Post 6", lat: 65.730488, lon: 24.554391 },
-    { id: 7, nimiFi: "Puhuri - 7. Piste", nimiEn: "Puhuri - Post 7", lat: 65.727770, lon: 24.558873 },
-    { id: 8, nimiFi: "Puhuri - Maali", nimiEn: "Puhuri - Finish", lat: 65.727026, lon: 24.565439 }
+    { id: 1, nimi: "Puhuri - Lähtö", lat: 65.726890, lon: 24.565557, opastus: "Tervetuloa Puhuri-reitille! Nouda painot respasta." },
+    { id: 2, nimi: "Puhuri - 2. Piste", lat: 65.726330, lon: 24.557853, opastus: "Jatka matkaa eteenpäin reittiä pitkin." },
+    { id: 3, nimi: "Puhuri - 3. Piste", lat: 65.728006, lon: 24.554334, opastus: "Seuraa opasteita ja nauti merimaisemasta." },
+    { id: 4, nimi: "Puhuri - 4. Piste", lat: 65.729719, lon: 24.551507, opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia." },
+    { id: 5, nimi: "Puhuri - 5. Piste", lat: 65.731804, lon: 24.551622, opastus: "Matka jatkuu eteenpäin, seuraa karttaa." },
+    { id: 6, nimi: "Puhuri - 6. Piste", lat: 65.730488, lon: 24.554391, opastus: "Kierros jatkuu kohti Sauvosaaren urheilupuistoa." },
+    { id: 7, nimi: "Puhuri - 7. Piste", lat: 65.727770, lon: 24.558873, opastus: "Lähestytään loppua, suuntaa kohti maalia." },
+    { id: 8, nimi: "Puhuri - Maali", lat: 65.727026, lon: 24.565439, opastus: "Olet saapunut maaliin! Palauta painot respaan." }
 ];
 
 let nykyinenTolppaIndex = 0;
@@ -69,7 +17,7 @@ let userMarker;
 let userCircle;
 let tolppaMarkerit = [];
 
-let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound, langBtn, badgeText;
+let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound;
 
 window.onload = () => {
     startBtn = document.getElementById('start-gps-btn');
@@ -79,12 +27,6 @@ window.onload = () => {
     distanceTag = document.getElementById('distance-tag');
     targetDesc = document.getElementById('target-desc');
     pingSound = document.getElementById('ping-sound');
-    langBtn = document.getElementById('lang-btn');
-    badgeText = document.getElementById('badge-text');
-
-    if (langBtn) {
-        langBtn.addEventListener('click', vaihdaKieli);
-    }
 
     try {
         // Luodaan kartta
@@ -95,7 +37,7 @@ window.onload = () => {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // Piirretään reittipisteet kartalle selkeinä numeropalloina
+        // KORJATTU: Kiinteät kokoluvut [30, 30] ja [15, 15] asetettu turvallisesti
         tolpat.forEach((tolppa, index) => {
             let numeroIkoni = L.divIcon({
                 className: 'kemi-marker',
@@ -119,13 +61,13 @@ window.onload = () => {
             });
 
             let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
-                .bindPopup(`<b>${nykyinenKieli === "fi" ? tolppa.nimiFi : tolppa.nimiEn}</b>`);
+                .bindPopup(`<b>${tolppa.nimi}</b>`);
             tolppaMarkerit.push(m);
         });
 
         setTimeout(() => { map.invalidateSize(); }, 300);
 
-        if (gpsStatus) gpsStatus.textContent = kielet[nykyinenKieli].karttaValmis;
+        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Paina käynnistääksesi Puhuri.";
     } catch (e) {
         console.error("Alustusvirhe:", e);
         if (gpsStatus) gpsStatus.textContent = "Kartan latausvirhe. Päivitä sivu.";
@@ -133,11 +75,14 @@ window.onload = () => {
 
     if (startBtn) {
         startBtn.addEventListener('click', () => {
-            startBtn.textContent = kielet[nykyinenKieli].kaynnistetaan;
+            startBtn.textContent = "🔄 Käynnistetään GPS...";
             
             if ("geolocation" in navigator) {
                 if (infoCard) infoCard.classList.remove('hidden');
-                paivitaTekstitReitilla();
+                
+                const ensimmainenKohde = tolpat[nykyinenTolppaIndex];
+                if (targetName) targetName.textContent = ensimmainenKohde.nimi;
+                if (targetDesc) targetDesc.textContent = ensimmainenKohde.opastus;
 
                 setTimeout(() => { map.invalidateSize(); }, 200);
 
@@ -155,49 +100,12 @@ window.onload = () => {
     }
 };
 
-function vaihdaKieli() {
-    nykyinenKieli = nykyinenKieli === "fi" ? "en" : "fi";
-    if (langBtn) langBtn.textContent = kielet[nykyinenKieli].langBtn;
-    
-    if (startBtn && startBtn.style.display !== 'none') {
-        startBtn.textContent = "⚡ " + (nykyinenKieli === "fi" ? "KÄYNNISTÄ REITTI" : "START ROUTE");
-        if (gpsStatus) gpsStatus.textContent = kielet[nykyinenKieli].karttaValmis;
-    }
-
-    tolpat.forEach((tolppa, index) => {
-        if (tolppaMarkerit[index]) {
-            tolppaMarkerit[index].setPopupContent(`<b>${nykyinenKieli === "fi" ? tolppa.nimiFi : tolppa.nimiEn}</b>`);
-        }
-    });
-
-    if (infoCard && !infoCard.classList.contains('hidden')) {
-        paivitaTekstitReitilla();
-    }
-}
-
-function paivitaTekstitReitilla() {
-    const k = kielet[nykyinenKieli];
-    if (badgeText) badgeText.textContent = k.seuraavaKohde;
-    
-    const kohde = tolpat[nykyinenTolppaIndex];
-    if (targetName) targetName.textContent = nykyinenKieli === "fi" ? kohde.nimiFi : kohde.nimiEn;
-    
-    if (infoCard && infoCard.classList.contains('perilla')) {
-        if (distanceTag) distanceTag.textContent = k.perilla;
-        if (targetDesc) targetDesc.innerHTML = k.perillaDesc;
-    } else {
-        if (targetDesc) targetDesc.textContent = k["opastus" + kohde.id];
-    }
-}
-
 function paivitaReaaliaikainenSijainti(position) {
     const userLat = position.coords.latitude;
     const userLon = position.coords.longitude;
     const accuracy = position.coords.accuracy;
 
-    if (gpsStatus) {
-        gpsStatus.textContent = kielet[nykyinenKieli].gpsPaalla.replace("{acc}", Math.round(accuracy));
-    }
+    if (gpsStatus) gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
 
     if (!userMarker) {
         userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#003399', fillColor: '#003399', fillOpacity: 0.1, weight: 1 }).addTo(map);
@@ -211,13 +119,12 @@ function paivitaReaaliaikainenSijainti(position) {
 
     const kohde = tolpat[nykyinenTolppaIndex];
     const etaisyys = laskeEtaisyys(userLat, userLon, kohde.lat, kohde.lon);
-    const k = kielet[nykyinenKieli];
 
     if (etaisyys <= REAGOINTI_ETAISYYS) {
         if (infoCard) infoCard.classList.add('perilla');
-        if (targetName) targetName.textContent = `📍 ${nykyinenKieli === "fi" ? kohde.nimiFi : kohde.nimiEn}`;
-        if (distanceTag) distanceTag.textContent = k.perilla;
-        if (targetDesc) targetDesc.innerHTML = k.perillaDesc;
+        if (targetName) targetName.textContent = `📍 ${kohde.nimi}`;
+        if (distanceTag) distanceTag.textContent = "OLET PERILLÄ!";
+        if (targetDesc) targetDesc.innerHTML = "<strong>🏋️ Katso tämän rastin treeniliikkeet ja ohjeet fyysisestä tolpasta edessäsi!</strong>";
         
         if (!infoCard.dataset.halytetty || infoCard.dataset.halytetty != kohde.id) {
             if ("vibrate" in navigator) navigator.vibrate(200); 
@@ -228,3 +135,36 @@ function paivitaReaaliaikainenSijainti(position) {
         setTimeout(() => {
             if (nykyinenTolppaIndex < tolpat.length - 1) {
                 nykyinenTolppaIndex++;
+            }
+        }, 8000);
+
+    } else {
+        if (infoCard) infoCard.classList.remove('perilla');
+        if (targetName) targetName.textContent = kohde.nimi;
+        if (distanceTag) distanceTag.textContent = `${Math.round(etaisyys)} m`;
+        if (targetDesc) targetDesc.textContent = kohde.opastus;
+    }
+}
+
+function laskeEtaisyys(lat1, lon1, lat2, lon2) {
+    const R = 6371e3;
+    const phi1 = lat1 * Math.PI / 180;
+    const phi2 = lat2 * Math.PI / 180;
+    const deltaPhi = (lat2 - lat1) * Math.PI / 180;
+    const deltaLambda = (lon2 - lon1) * Math.PI / 180;
+
+    const a = Math.sin(deltaPhi / 2) * Math.sin(deltaPhi / 2) +
+              Math.cos(phi1) * Math.cos(phi2) *
+              Math.sin(deltaLambda / 2) * Math.sin(deltaLambda / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    return R * c;
+}
+
+function virheGPS(err) {
+    if (!gpsStatus) return;
+    if (err.code === 1) gpsStatus.textContent = "Sijaintivirhe: Salli sijaintiluvat asetuksista.";
+    else if (err.code === 2) gpsStatus.textContent = "Sijaintivirhe: GPS-signaalia ei löydy.";
+    else if (err.code === 3) gpsStatus.textContent = "Sijaintivirhe: Paikannus aikakatkaistiin.";
+    else gpsStatus.textContent = "Sijaintivirhe: Paikannus epäonnistui.";
+}
