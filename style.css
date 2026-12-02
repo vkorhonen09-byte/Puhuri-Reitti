@@ -1,13 +1,11 @@
 :root {
-    --glass-bg: rgba(255, 255, 255, 0.85);
-    --glass-blur: blur(12px);
-    --glass-border: rgba(255, 255, 255, 0.6);
+    --kemi-sininen: #003399; /* Kemin kaupungin virallinen sininen */
+    --kemi-vaalea: #ffffff;
     --text-dark: #0f172a;
     --text-muted: #475569;
-    --brand-blue: #3b82f6;
-    --brand-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-    --success-gradient: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
-    --shadow-heavy: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --brand-blue: var(--kemi-sininen);
+    --brand-gradient: linear-gradient(135deg, #0044cc 0%, #002266 100%);
+    --shadow-heavy: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
 * {
@@ -25,14 +23,14 @@ body, html {
     background-color: #f1f5f9;
 }
 
-/* KORJAUS: Pakotetaan kartta täyttämään koko ruutu oikeassa tasossa */
+/* Pakotetaan kartta täyttämään koko ruutu oikeassa tasossa */
 #map {
     position: absolute;
     top: 0;
     left: 0;
     width: 100vw !important;
     height: 100vh !important;
-    z-index: 0 !important; /* Kartta kaiken alle */
+    z-index: 0 !important;
 }
 
 /* Käyttöliittymäkerros kartan päällä */
@@ -42,28 +40,26 @@ body, html {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 10; /* Käyttöliittymä kartan päälle */
-    pointer-events: none; /* Sallii kartan liikuttamisen läpi */
+    z-index: 10;
+    pointer-events: none;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 16px;
 }
 
-/* Aktivoi klikkaukset vain käyttöliittymäelementteihin */
 .glass-panel, button {
     pointer-events: auto;
 }
 
+/* Kevyt Kemi-teemainen paneeli ilman raskaita suodattimia */
 .glass-panel {
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
+    background: var(--kemi-vaalea);
+    border: 2px solid #e2e8f0;
     border-radius: 24px;
     padding: 18px;
     box-shadow: var(--shadow-heavy);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s ease;
 }
 
 header {
@@ -71,12 +67,13 @@ header {
     width: 100%;
     max-width: 400px;
     margin: 0 auto;
+    border-top: 5px solid var(--kemi-sininen);
 }
 
 header h1 {
     font-size: 1.4rem;
     font-weight: 800;
-    color: var(--text-dark);
+    color: var(--kemi-sininen);
     letter-spacing: -0.03em;
 }
 
@@ -106,7 +103,7 @@ main {
     font-weight: 700;
     border-radius: 20px;
     cursor: pointer;
-    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 6px 15px rgba(0, 51, 153, 0.3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -122,8 +119,8 @@ main {
 }
 
 .status-badge {
-    background: rgba(59, 130, 246, 0.1);
-    color: var(--brand-blue);
+    background: rgba(0, 51, 153, 0.1);
+    color: var(--kemi-sininen);
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 10px;
@@ -138,12 +135,16 @@ main {
     color: var(--text-dark);
 }
 
+.distance-display {
+    margin: 2px 0;
+    text-align: center;
+}
+
 #distance-tag {
     font-size: 3.2rem;
     font-weight: 900;
-    color: var(--brand-blue);
+    color: var(--kemi-sininen);
     letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
 }
 
 #target-desc {
@@ -158,7 +159,8 @@ main {
 
 .perilla {
     transform: translateY(-4px);
-    border-color: rgba(34, 197, 94, 0.4);
+    border-color: rgba(34, 197, 94, 0.6);
+    background-color: #f0fff4;
 }
 
 .perilla .status-badge {
@@ -168,17 +170,10 @@ main {
 
 .perilla #distance-tag {
     color: #16a34a;
-    animation: pulse 1.8s infinite ease-in-out;
-}
-
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.03); }
-    100% { transform: scale(1); }
 }
 
 .leaflet-top.leaflet-left {
-    top: 90px !important;
+    top: 95px !important;
     left: 16px !important;
 }
 .leaflet-bar {
