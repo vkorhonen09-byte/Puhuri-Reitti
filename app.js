@@ -17,87 +17,91 @@ let userMarker;
 let userCircle;
 let tolppaMarkerit = [];
 
-// Haetaan HTML-elementit heti talteen
-const startBtn = document.getElementById('start-gps-btn');
-const gpsStatus = document.getElementById('gps-status');
-const infoCard = document.getElementById('info-card');
-const targetName = document.getElementById('target-name');
-const distanceTag = document.getElementById('distance-tag');
-const targetDesc = document.getElementById('target-desc');
-const pingSound = document.getElementById('ping-sound');
+// Määritellään muuttujat globaalisti valmiiksi
+let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound;
 
-// KORJAUS: Ajetaan alustus heti suoraan ilman try-catch jumeja, koska tiedosto ladataan vasta lopussa
-try {
-    // Luodaan kartta
-    map = L.map('map').setView([65.726890, 24.565557], 15);
-    
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap'
-    }).addTo(map);
+// KORJAUS: Ajetaan koko alustusjärjestys vasta kun ikkuna ja HTML on täysin ladattu muistiin
+window.onload = () => {
+    startBtn = document.getElementById('start-gps-btn');
+    gpsStatus = document.getElementById('gps-status');
+    infoCard = document.getElementById('info-card');
+    targetName = document.getElementById('target-name');
+    distanceTag = document.getElementById('distance-tag');
+    targetDesc = document.getElementById('target-desc');
+    pingSound = document.getElementById('ping-sound');
 
-    // Luodaan numeroidut pisteet 1-8 kartalle
-    tolpat.forEach((tolppa, index) => {
-        let numeroIkoni = L.divIcon({
-            className: 'kemi-marker',
-            html: `<div style="
-                background-color: #003399; 
-                color: white; 
-                width: 30px; 
-                height: 30px; 
-                border-radius: 50%; 
-                display: flex; 
-                align-items: center; 
-                justify-content: center; 
-                font-weight: bold; 
-                font-size: 14px; 
-                border: 2px solid white; 
-                box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-                transform: translate(-15px, -15px);
-            ">${index + 1}</div>`,
-            iconSize: [30, 30],
-            iconAnchor: [15, 15]
-        });
-
-        let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
-            .bindPopup(`<b>${tolppa.nimi}</b>`);
-        tolppaMarkerit.push(m);
-    });
-
-    // Korjataan kokobugi lennosta
-    setTimeout(() => { map.invalidateSize(); }, 300);
-
-    if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Paina käynnistääksesi Puhuri.";
-} catch (e) {
-    console.error("Alustusvirhe:", e);
-    if (gpsStatus) gpsStatus.textContent = "Kartan latausvirhe. Päivitä sivu.";
-}
-
-if (startBtn) {
-    startBtn.addEventListener('click', () => {
-        startBtn.textContent = "🔄 Käynnistetään GPS...";
+    try {
+        // Alustetaan kartta
+        map = L.map('map').setView([65.726890, 24.565557], 15);
         
-        if ("geolocation" in navigator) {
-            if (infoCard) infoCard.classList.remove('hidden');
-            
-            const ensimmainenKohde = tolpat[nykyinenTolppaIndex];
-            if (targetName) targetName.textContent = ensimmainenKohde.nimi;
-            if (targetDesc) targetDesc.textContent = ensimmainenKohde.opastus;
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
 
-            setTimeout(() => { map.invalidateSize(); }, 200);
-
-            navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
-                enableHighAccuracy: true,
-                timeout: 15000,
-                maximumAge: 0
+        // Piirretään numeroidut pisteet 1-8 kartalle
+        tolpat.forEach((tolppa, index) => {
+            let numeroIkoni = L.divIcon({
+                className: 'kemi-marker',
+                html: `<div style="
+                    background-color: #003399; 
+                    color: white; 
+                    width: 30px; 
+                    height: 30px; 
+                    border-radius: 50%; 
+                    display: flex; 
+                    align-items: center; 
+                    justify-content: center; 
+                    font-weight: bold; 
+                    font-size: 14px; 
+                    border: 2px solid white; 
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+                    transform: translate(-15px, -15px);
+                ">${index + 1}</div>`,
+                iconSize:,
+                iconAnchor: [15, 15]
             });
 
-            startBtn.style.display = 'none';
-        } else {
-            alert("Puhelimesi selain ei tue GPS-paikannusta.");
-        }
-    });
-}
+            let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
+                .bindPopup(`<b>${tolppa.nimi}</b>`);
+            tolppaMarkerit.push(m);
+        });
+
+        // Korjataan kokobugi lennosta
+        setTimeout(() => { map.invalidateSize(); }, 300);
+
+        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Paina käynnistääksesi Puhuri.";
+    } catch (e) {
+        console.error("Alustusvirhe:", e);
+        if (gpsStatus) gpsStatus.textContent = "Kartan latausvirhe. Päivitä sivu.";
+    }
+
+    if (startBtn) {
+        startBtn.addEventListener('click', () => {
+            startBtn.textContent = "🔄 Käynnistetään GPS...";
+            
+            if ("geolocation" in navigator) {
+                if (infoCard) infoCard.classList.remove('hidden');
+                
+                const ensimmainenKohde = tolpat[nykyinenTolppaIndex];
+                if (targetName) targetName.textContent = ensimmainenKohde.nimi;
+                if (targetDesc) targetDesc.textContent = ensimmainenKohde.opastus;
+
+                setTimeout(() => { map.invalidateSize(); }, 200);
+
+                navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                });
+
+                startBtn.style.display = 'none';
+            } else {
+                alert("Puhelimesi selain ei tue GPS-paikannusta.");
+            }
+        });
+    }
+};
 
 function paivitaReaaliaikainenSijainti(position) {
     const userLat = position.coords.latitude;
