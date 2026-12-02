@@ -19,6 +19,7 @@ let tolppaMarkerit = [];
 
 let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound;
 
+// Alustetaan kaikki vasta kun KOKO IKKUNA ja CSS on täysin valmis
 window.onload = () => {
     startBtn = document.getElementById('start-gps-btn');
     gpsStatus = document.getElementById('gps-status');
@@ -37,7 +38,7 @@ window.onload = () => {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // KORJATTU: Kiinteät kokoluvut [30, 30] ja [15, 15] asetettu turvallisesti
+        // Piirretään reittipisteet kartalle selkeinä numeropalloina lennosta
         tolpat.forEach((tolppa, index) => {
             let numeroIkoni = L.divIcon({
                 className: 'kemi-marker',
@@ -55,9 +56,7 @@ window.onload = () => {
                     border: 2px solid white; 
                     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
                     transform: translate(-15px, -15px);
-                ">${index + 1}</div>`,
-                iconSize:,
-                iconAnchor: [15, 15]
+                ">${index + 1}</div>`
             });
 
             let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
@@ -65,6 +64,7 @@ window.onload = () => {
             tolppaMarkerit.push(m);
         });
 
+        // Korjataan kokobugi heti latauksessa
         setTimeout(() => { map.invalidateSize(); }, 300);
 
         if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Paina käynnistääksesi Puhuri.";
@@ -107,6 +107,7 @@ function paivitaReaaliaikainenSijainti(position) {
 
     if (gpsStatus) gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
 
+    // Sijaintipallon ja ympyrän väriksi vaihdettu Kemin kaupungin virallinen sininen #003399
     if (!userMarker) {
         userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#003399', fillColor: '#003399', fillOpacity: 0.1, weight: 1 }).addTo(map);
         userMarker = L.circleMarker([userLat, userLon], { radius: 7, color: '#ffffff', fillColor: '#003399', fillOpacity: 1, weight: 2.5 }).addTo(map);
