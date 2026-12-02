@@ -82,12 +82,12 @@ window.onload = () => {
     langBtn = document.getElementById('lang-btn');
     badgeText = document.getElementById('badge-text');
 
-    // Kielinapin kuuntelija
     if (langBtn) {
         langBtn.addEventListener('click', vaihdaKieli);
     }
 
     try {
+        // Luodaan kartta
         map = L.map('map').setView([65.726890, 24.565557], 15);
         
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -95,6 +95,7 @@ window.onload = () => {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
+        // Piirretään reittipisteet kartalle selkeinä numeropalloina
         tolpat.forEach((tolppa, index) => {
             let numeroIkoni = L.divIcon({
                 className: 'kemi-marker',
@@ -112,7 +113,9 @@ window.onload = () => {
                     border: 2px solid white; 
                     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
                     transform: translate(-15px, -15px);
-                ">${index + 1}</div>`
+                ">${index + 1}</div>`,
+                iconSize:,
+                iconAnchor: [15, 15]
             });
 
             let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
@@ -152,31 +155,26 @@ window.onload = () => {
     }
 };
 
-// Funktio kielen vaihtamiseen
 function vaihdaKieli() {
     nykyinenKieli = nykyinenKieli === "fi" ? "en" : "fi";
     if (langBtn) langBtn.textContent = kielet[nykyinenKieli].langBtn;
     
-    // Päivitetään aloitusnappi jos se on vielä näkyvissä
     if (startBtn && startBtn.style.display !== 'none') {
         startBtn.textContent = "⚡ " + (nykyinenKieli === "fi" ? "KÄYNNISTÄ REITTI" : "START ROUTE");
         if (gpsStatus) gpsStatus.textContent = kielet[nykyinenKieli].karttaValmis;
     }
 
-    // Päivitetään popup-tekstit kartalla
     tolpat.forEach((tolppa, index) => {
         if (tolppaMarkerit[index]) {
             tolppaMarkerit[index].setPopupContent(`<b>${nykyinenKieli === "fi" ? tolppa.nimiFi : tolppa.nimiEn}</b>`);
         }
     });
 
-    // Päivitetään näkyvillä olevat reittitekstit lennosta
     if (infoCard && !infoCard.classList.contains('hidden')) {
         paivitaTekstitReitilla();
     }
 }
 
-// Apufunktio tekstien päivittämiseen reitin aikana
 function paivitaTekstitReitilla() {
     const k = kielet[nykyinenKieli];
     if (badgeText) badgeText.textContent = k.seuraavaKohde;
@@ -229,34 +227,4 @@ function paivitaReaaliaikainenSijainti(position) {
 
         setTimeout(() => {
             if (nykyinenTolppaIndex < tolpat.length - 1) {
-nykyinenTolppaIndex++;
-paivitaTekstitReitilla();
-}
-}, 8000);
-} else {
-if (infoCard) infoCard.classList.remove('perilla');
-if (targetName) targetName.textContent = nykyinenKieli === "fi" ? kohde.nimiFi : kohde.nimiEn;
-if (distanceTag) distanceTag.textContent = ${Math.round(etaisyys)} ${k.metria};
-if (targetDesc) targetDesc.textContent = k["opastus" + kohde.id];
-}
-}
-function laskeEtaisyys(lat1, lon1, lat2, lon2) {
-const R = 6371e3;
-const phi1 = lat1 * Math.PI / 180;
-const phi2 = lat2 * Math.PI / 180;
-const deltaPhi = (lat2 - lat1) * Math.PI / 180;
-const deltaLambda = (lon2 - lon1) * Math.PI / 180;
-const a = Math.sin(deltaPhi / 2) * Math.sin(deltaPhi / 2) +
-Math.cos(phi1) * Math.cos(phi2) *
-Math.sin(deltaLambda / 2) * Math.sin(deltaLambda / 2);
-const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-return R * c;
-}
-function virheGPS(err) {
-if (!gpsStatus) return;
-const k = kielet[nykyinenKieli];
-if (err.code === 1) gpsStatus.textContent = k.lupaVirhe;
-else if (err.code === 2) gpsStatus.textContent = k.signaaliVirhe;
-else if (err.code === 3) gpsStatus.textContent = k.aikaVirhe;
-else gpsStatus.textContent = k.yleisVirhe;
-}
+                nykyinenTolppaIndex++;
