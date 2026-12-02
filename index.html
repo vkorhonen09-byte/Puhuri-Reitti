@@ -4,31 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Treenireitti Puhuri</title>
-    
-    <!-- Leaflet.js-karttakirjaston viralliset ja vakaat CDN-linkit -->
-    <link rel="stylesheet" href="https://jsdelivr.net" />
-    <script src="https://jsdelivr.net"></script>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- KARTTA ALUSTETAAN TÄHÄN -->
-    <div id="map"></div>
-
-    <!-- SOVELLUKSEN KÄYTTÖLIITTYMÄ-KERROS KARTAN PÄÄLLÄ -->
     <div id="app-overlay">
-        <header class="glass-panel">
+        <!-- Yläpalkki Kemin sinisellä -->
+        <header class="kemi-panel">
             <h1>🏰 Treenireitti Puhuri</h1>
-            <p id="gps-status">Ladataan karttaa...</p>
+            <p id="gps-status">Odotetaan aloitusta...</p>
         </header>
 
+        <!-- KESKIOSAN URHEILULLINEN ETÄISYYSMITTARI -->
         <main>
-            <!-- Aloitusnappi kelluu alussa keskellä/alhaalla -->
-            <button id="start-gps-btn" class="action-btn">🔄 Käynnistä reitti</button>
+            <!-- Aloitusnappi kelluu alussa keskellä -->
+            <button id="start-gps-btn" class="action-btn">⚡ KÄYNNISTÄ REITTI</button>
 
             <!-- Kohdekortti, joka on alussa piilotettu (hidden) -->
-            <div id="info-card" class="glass-panel hidden">
+            <div id="info-card" class="kemi-panel hidden">
                 <div class="panel-header">
                     <span class="status-badge">Seuraava kohde</span>
                     <h2 id="target-name">---</h2>
@@ -41,12 +34,16 @@
                 <p id="target-desc">Ladataan reittiohjeita...</p>
             </div>
         </main>
+
+        <!-- Alapalkki kaupungin brändille -->
+        <footer class="kemi-footer">
+            <p>Kemin kaupunki • Liikuntapalvelut</p>
+        </footer>
     </div>
 
     <!-- Äänimerkki -->
     <audio id="ping-sound" src="https://google.com" preload="auto"></audio>
 
-    <!-- Oma sovelluskoodi ladataan vasta kun kaikki HTML-elementit ja Leaflet ovat valmiina -->
     <script src="app.js"></script>
 </body>
 </html>
