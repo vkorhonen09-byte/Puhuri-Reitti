@@ -22,7 +22,7 @@ body, html {
     background-color: #f1f5f9;
 }
 
-/* KORJAUS: Varmistetaan kartalle täysi koko heti alussa */
+/* Pakotetaan kartta täyttämään koko ruutu oikeassa tasossa */
 #map {
     position: absolute !important;
     top: 0;
