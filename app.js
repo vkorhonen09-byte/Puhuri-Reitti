@@ -58,7 +58,7 @@ window.onload = () => {
                     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
                     transform: translate(-15px, -15px);
                 ">${index + 1}</div>`,
-                iconSize:,
+                iconSize: [30, 30]
                 iconAnchor: [15, 15]
             });
 
