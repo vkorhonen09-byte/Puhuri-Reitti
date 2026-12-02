@@ -19,14 +19,14 @@ let tolppaMarkerit = [];
 
 let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound;
 
-window.onload = () => {
+document.addEventListener("DOMContentLoaded", () => {
     startBtn = document.getElementById('start-gps-btn');
     gpsStatus = document.getElementById('gps-status');
     infoCard = document.getElementById('info-card');
     targetName = document.getElementById('target-name');
     distanceTag = document.getElementById('distance-tag');
     targetDesc = document.getElementById('target-desc');
-    pingSound = document.getElementById('ping-sound');
+    pingSound = document.getElementById('ping-sound'});
 
     try {
         // Alustetaan karttanäkymä
