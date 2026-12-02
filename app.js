@@ -12,6 +12,11 @@ const tolpat = [
 let nykyinenTolppaIndex = 0;
 const REAGOINTI_ETAISYYS = 10;
 
+let map;
+let userMarker;
+let userCircle;
+let tolppaMarkerit = [];
+
 let startBtn, gpsStatus, infoCard, targetName, distanceTag, targetDesc, pingSound;
 
 window.onload = () => {
@@ -23,8 +28,48 @@ window.onload = () => {
     targetDesc = document.getElementById('target-desc');
     pingSound = document.getElementById('ping-sound');
 
-    // Valmis heti ilman karttalatauksia
-    if (gpsStatus) gpsStatus.textContent = "Valmis. Paina käynnistääksesi Puhuri.";
+    try {
+        // Alustetaan karttanäkymä Kemiin
+        map = L.map('map').setView([65.726890, 24.565557], 15);
+        
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        // Luodaan numeroidut pisteet 1-8 kartalle
+        tolpat.forEach((tolppa, index) => {
+            let numeroIkoni = L.divIcon({
+                className: 'kemi-marker',
+                html: `<div style="
+                    background-color: #003399; 
+                    color: white; 
+                    width: 30px; 
+                    height: 30px; 
+                    border-radius: 50%; 
+                    display: flex; 
+                    align-items: center; 
+                    justify-content: center; 
+                    font-weight: bold; 
+                    font-size: 14px; 
+                    border: 2px solid white; 
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+                    transform: translate(-15px, -15px);
+                ">${index + 1}</div>`
+            });
+
+            let m = L.marker([tolppa.lat, tolppa.lon], { icon: numeroIkoni }).addTo(map)
+                .bindPopup(`<b>${tolppa.nimi}</b>`);
+            tolppaMarkerit.push(m);
+        });
+
+        setTimeout(() => { map.invalidateSize(); }, 300);
+
+        if (gpsStatus) gpsStatus.textContent = "Kartta valmis. Paina käynnistääksesi Puhuri.";
+    } catch (e) {
+        console.error("Alustusvirhe:", e);
+        if (gpsStatus) gpsStatus.textContent = "Kartan latausvirhe. Päivitä sivu.";
+    }
 
     if (startBtn) {
         startBtn.addEventListener('click', () => {
@@ -37,7 +82,8 @@ window.onload = () => {
                 if (targetName) targetName.textContent = ensimmainenKohde.nimi;
                 if (targetDesc) targetDesc.textContent = ensimmainenKohde.opastus;
 
-                // Käynnistetään puhelimen GPS-seuranta reaaliajassa
+                setTimeout(() => { map.invalidateSize(); }, 200);
+
                 navigator.geolocation.watchPosition(paivitaReaaliaikainenSijainti, virheGPS, {
                     enableHighAccuracy: true,
                     timeout: 15000,
@@ -59,13 +105,23 @@ function paivitaReaaliaikainenSijainti(position) {
 
     if (gpsStatus) gpsStatus.textContent = `GPS päällä (tarkkuus: ${Math.round(accuracy)}m)`;
 
+    if (!userMarker) {
+        userCircle = L.circle([userLat, userLon], { radius: accuracy, color: '#003399', fillColor: '#003399', fillOpacity: 0.1, weight: 1 }).addTo(map);
+        userMarker = L.circleMarker([userLat, userLon], { radius: 7, color: '#ffffff', fillColor: '#003399', fillOpacity: 1, weight: 2.5 }).addTo(map);
+        map.setView([userLat, userLon], 16);
+    } else {
+        userMarker.setLatLng([userLat, userLon]);
+        userCircle.setLatLng([userLat, userLon]);
+        userCircle.setRadius(accuracy);
+    }
+
     const kohde = tolpat[nykyinenTolppaIndex];
     const etaisyys = laskeEtaisyys(userLat, userLon, kohde.lat, kohde.lon);
 
     if (etaisyys <= REAGOINTI_ETAISYYS) {
         if (infoCard) infoCard.classList.add('perilla');
         if (targetName) targetName.textContent = `📍 ${kohde.nimi}`;
-        if (distanceTag) distanceTag.textContent = "PERILLÄ!";
+        if (distanceTag) distanceTag.textContent = "OLET PERILLÄ!";
         if (targetDesc) targetDesc.innerHTML = "<strong>🏋️ Katso tämän rastin treeniliikkeet ja ohjeet fyysisestä tolpasta edessäsi!</strong>";
         
         if (!infoCard.dataset.halytetty || infoCard.dataset.halytetty != kohde.id) {
