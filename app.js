@@ -87,10 +87,12 @@ window.onload = () => {
 
     try {
 
-        map = L.map("map").setView(
-            [65.726890, 24.565557],
-            15
-        );
+        map = L.map("map");
+
+        const reittiKoordinaatit = tolpat.map(tolppa => [
+            tolppa.lat,
+            tolppa.lon
+        ]);
 
         L.tileLayer(
             "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -100,6 +102,25 @@ window.onload = () => {
             }
         ).addTo(map);
 
+        // Reittiviiva
+
+        L.polyline(reittiKoordinaatit, {
+            color: "#0057ff",
+            weight: 6,
+            opacity: 0.9,
+            dashArray: "12, 8",
+            lineCap: "round",
+            lineJoin: "round"
+        }).addTo(map);
+
+        // Sovita koko reitti näkyviin
+
+        map.fitBounds(reittiKoordinaatit, {
+            padding: [50, 50]
+        });
+
+        // Tolppamerkit
+
         tolpat.forEach((tolppa, index) => {
 
             const numeroIkoni = L.divIcon({
@@ -108,32 +129,38 @@ window.onload = () => {
                     <div style="
                         background:#003399;
                         color:white;
-                        width:30px;
-                        height:30px;
+                        width:32px;
+                        height:32px;
                         border-radius:50%;
                         display:flex;
-                        align-items:center;
                         justify-content:center;
+                        align-items:center;
                         font-weight:bold;
+                        font-size:15px;
                         border:2px solid white;
+                        box-shadow:0 2px 6px rgba(0,0,0,0.35);
                     ">
                         ${index + 1}
                     </div>
                 `,
-                iconSize: [30, 30],
-                iconAnchor: [15, 15]
+                iconSize: [32, 32],
+                iconAnchor: [16, 16]
             });
 
             L.marker(
                 [tolppa.lat, tolppa.lon],
-                { icon: numeroIkoni }
+                {
+                    icon: numeroIkoni
+                }
             )
             .addTo(map)
             .bindPopup(`<b>${tolppa.nimi}</b>`);
         });
 
         gpsStatus.textContent =
-            "Kartta valmis. Paina käynnistääksesi reitti.";
+            "Kartta valmis. Paina Käynnistä reitti.";
+
+        setTimeout(() => map.invalidateSize(), 300);
 
     } catch (e) {
 
@@ -145,85 +172,123 @@ window.onload = () => {
         return;
     }
 
-    startBtn.addEventListener("click", kaynnistaGPS);
+    startBtn.addEventListener(
+        "click",
+        kaynnistaGPS
+    );
 };
 
 function kaynnistaGPS() {
 
     if (!navigator.geolocation) {
 
-        alert("GPS-paikannusta ei tueta.");
+        alert(
+            "Selaimesi ei tue GPS-paikannusta."
+        );
+
         return;
     }
 
     infoCard.classList.remove("hidden");
 
-    const kohde = tolpat[nykyinenTolppaIndex];
+    const kohde =
+        tolpat[nykyinenTolppaIndex];
 
-    targetName.textContent = kohde.nimi;
-    targetDesc.textContent = kohde.opastus;
+    targetName.textContent =
+        kohde.nimi;
+
+    targetDesc.textContent =
+        kohde.opastus;
 
     startBtn.style.display = "none";
 
-    watchId = navigator.geolocation.watchPosition(
-        paivitaReaaliaikainenSijainti,
-        virheGPS,
-        {
-            enableHighAccuracy: true,
-            timeout: 15000,
-            maximumAge: 0
-        }
-    );
+    watchId =
+        navigator.geolocation.watchPosition(
+            paivitaReaaliaikainenSijainti,
+            virheGPS,
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
+            }
+        );
 }
 
-function paivitaReaaliaikainenSijainti(position) {
+function paivitaReaaliaikainenSijainti(
+    position
+) {
 
-    const userLat = position.coords.latitude;
-    const userLon = position.coords.longitude;
-    const accuracy = position.coords.accuracy;
+    const userLat =
+        position.coords.latitude;
+
+    const userLon =
+        position.coords.longitude;
+
+    const accuracy =
+        position.coords.accuracy;
 
     gpsStatus.textContent =
-        `GPS päällä (tarkkuus ${Math.round(accuracy)} m)`;
+        `GPS päällä (tarkkuus ${Math.round(
+            accuracy
+        )} m)`;
 
     if (!userMarker) {
 
-        userCircle = L.circle(
-            [userLat, userLon],
-            {
-                radius: accuracy,
-                color: "#003399",
-                fillOpacity: 0.1
-            }
-        ).addTo(map);
+        userCircle =
+            L.circle(
+                [userLat, userLon],
+                {
+                    radius: accuracy,
+                    color: "#003399",
+                    fillColor: "#003399",
+                    fillOpacity: 0.12
+                }
+            ).addTo(map);
 
-        userMarker = L.circleMarker(
-            [userLat, userLon],
-            {
-                radius: 7,
-                color: "#fff",
-                fillColor: "#003399",
-                fillOpacity: 1
-            }
-        ).addTo(map);
+        userMarker =
+            L.circleMarker(
+                [userLat, userLon],
+                {
+                    radius: 8,
+                    color: "#fff",
+                    weight: 3,
+                    fillColor: "#003399",
+                    fillOpacity: 1
+                }
+            ).addTo(map);
 
-        map.setView([userLat, userLon], 16);
+        map.setView(
+            [userLat, userLon],
+            16
+        );
 
     } else {
 
-        userMarker.setLatLng([userLat, userLon]);
+        userMarker.setLatLng([
+            userLat,
+            userLon
+        ]);
 
-        userCircle.setLatLng([userLat, userLon]);
-        userCircle.setRadius(accuracy);
+        userCircle.setLatLng([
+            userLat,
+            userLon
+        ]);
+
+        userCircle.setRadius(
+            accuracy
+        );
     }
 
-    const kohde = tolpat[nykyinenTolppaIndex];
+    const kohde =
+        tolpat[nykyinenTolppaIndex];
 
-    const etaisyys = laskeEtaisyys(
-        userLat,
-        userLon,
-        kohde.lat,
-        kohde.lon
-    );
+    const etaisyys =
+        laskeEtaisyys(
+            userLat,
+            userLon,
+            kohde.lat,
+            kohde.lon
+        );
 
     if (
         etaisyys <= REAGOINTI_ETAISYYS &&
@@ -232,23 +297,31 @@ function paivitaReaaliaikainenSijainti(position) {
 
         siirtymaKaynnissa = true;
 
-        infoCard.classList.add("perilla");
+        infoCard.classList.add(
+            "perilla"
+        );
 
-        targetName.textContent = `📍 ${kohde.nimi}`;
-        distanceTag.textContent = "OLET PERILLÄ!";
+        targetName.textContent =
+            `📍 ${kohde.nimi}`;
+
+        distanceTag.textContent =
+            "OLET PERILLÄ!";
 
         targetDesc.innerHTML =
-            "<strong>Tarkista treeniohjeet tolpasta.</strong>";
+            "<strong>🏋️ Tarkista harjoitusohjeet tolpasta.</strong>";
 
         if ("vibrate" in navigator) {
-            navigator.vibrate(200);
+            navigator.vibrate(250);
         }
 
         pingSound?.play().catch(() => {});
 
         setTimeout(() => {
 
-            if (nykyinenTolppaIndex < tolpat.length - 1) {
+            if (
+                nykyinenTolppaIndex <
+                tolpat.length - 1
+            ) {
 
                 nykyinenTolppaIndex++;
 
@@ -257,28 +330,42 @@ function paivitaReaaliaikainenSijainti(position) {
                 targetName.textContent =
                     "🏁 Reitti valmis";
 
+                distanceTag.textContent =
+                    "";
+
                 targetDesc.textContent =
-                    "Onnittelut! Suoritit koko reitin.";
+                    "Onnittelut! Olet suorittanut koko Puhuri-reitin.";
+
+                gpsStatus.textContent =
+                    "Reitti suoritettu.";
 
                 if (watchId !== null) {
-                    navigator.geolocation.clearWatch(
-                        watchId
-                    );
+
+                    navigator.geolocation
+                        .clearWatch(
+                            watchId
+                        );
                 }
             }
 
-            siirtymaKaynnissa = false;
+            siirtymaKaynnissa =
+                false;
 
         }, 5000);
 
     } else if (!siirtymaKaynnissa) {
 
-        infoCard.classList.remove("perilla");
+        infoCard.classList.remove(
+            "perilla"
+        );
 
-        targetName.textContent = kohde.nimi;
+        targetName.textContent =
+            kohde.nimi;
 
         distanceTag.textContent =
-            `${Math.round(etaisyys)} m`;
+            `${Math.round(
+                etaisyys
+            )} m`;
 
         targetDesc.textContent =
             kohde.opastus;
@@ -294,25 +381,39 @@ function laskeEtaisyys(
 
     const R = 6371000;
 
-    const p1 = lat1 * Math.PI / 180;
-    const p2 = lat2 * Math.PI / 180;
+    const phi1 =
+        lat1 * Math.PI / 180;
 
-    const dp =
-        (lat2 - lat1) * Math.PI / 180;
+    const phi2 =
+        lat2 * Math.PI / 180;
 
-    const dl =
-        (lon2 - lon1) * Math.PI / 180;
+    const deltaPhi =
+        (lat2 - lat1) *
+        Math.PI / 180;
+
+    const deltaLambda =
+        (lon2 - lon1) *
+        Math.PI / 180;
 
     const a =
-        Math.sin(dp / 2) *
-        Math.sin(dp / 2) +
-        Math.cos(p1) *
-        Math.cos(p2) *
-        Math.sin(dl / 2) *
-        Math.sin(dl / 2);
+        Math.sin(
+            deltaPhi / 2
+        ) *
+        Math.sin(
+            deltaPhi / 2
+        ) +
+        Math.cos(phi1) *
+        Math.cos(phi2) *
+        Math.sin(
+            deltaLambda / 2
+        ) *
+        Math.sin(
+            deltaLambda / 2
+        );
 
     const c =
-        2 * Math.atan2(
+        2 *
+        Math.atan2(
             Math.sqrt(a),
             Math.sqrt(1 - a)
         );
@@ -323,15 +424,22 @@ function laskeEtaisyys(
 function virheGPS(err) {
 
     if (err.code === 1) {
+
         gpsStatus.textContent =
-            "Salli sijaintilupa selaimelle.";
+            "Salli sijaintioikeudet selaimelle.";
+
     } else if (err.code === 2) {
+
         gpsStatus.textContent =
             "GPS-signaalia ei löytynyt.";
+
     } else if (err.code === 3) {
+
         gpsStatus.textContent =
             "GPS aikakatkaistiin.";
+
     } else {
+
         gpsStatus.textContent =
             "Paikannus epäonnistui.";
     }
