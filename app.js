@@ -4,7 +4,7 @@ const tolpat = [
     { id: 3, nimi: "Puhuri - 3. Piste", lat: 65.728006, lon: 24.554334, opastus: "Seuraa opasteita ja nauti merimaisemasta." },
     { id: 4, nimi: "Puhuri - 4. Piste", lat: 65.729719, lon: 24.551507, opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia." },
     { id: 5, nimi: "Puhuri - 5. Piste", lat: 65.731804, lon: 24.551622, opastus: "Matka jatkuu eteenpäin, seuraa karttaa." },
-    { id: 6, nimi: "Puhuri - 6. Piste", lat: 65.730488, lon: 24.554391, opastus: "Kierros jatkuu kohti Sauvosaaren urheilupuistoa." },
+    { id: 6, nimi: "Puhuri - 6. Piste", lat: 65.730488, lon: 24.554391, opastus: "Kierros jatkuu eteenpäin reitillä." },
     { id: 7, nimi: "Puhuri - 7. Piste", lat: 65.727770, lon: 24.558873, opastus: "Lähestytään loppua, suuntaa kohti maalia." },
     { id: 8, nimi: "Puhuri - Maali", lat: 65.727026, lon: 24.565439, opastus: "Olet saapunut maaliin! Palauta painot respaan." }
 ];
@@ -29,7 +29,7 @@ window.onload = () => {
     pingSound = document.getElementById('ping-sound');
 
     try {
-        // Alustetaan karttanäkymä Kemiin
+        // Alustetaan karttanäkymä
         map = L.map('map').setView([65.726890, 24.565557], 15);
         
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
