@@ -1,5 +1,5 @@
 :root {
-    --brand-sininen: #003399; /* Tyylikäs urheilullinen syvänsininen */
+    --brand-sininen: #003399; /* Urheilullinen syvänsininen */
     --paneeli-vaalea: #ffffff;
     --text-dark: #0f172a;
     --text-muted: #475569;
@@ -22,7 +22,7 @@ body, html {
     background-color: #f1f5f9;
 }
 
-/* Koko näytön kartta taustalla kaiken alla */
+/* KORJAUS: Varmistetaan kartalle täysi koko heti alussa */
 #map {
     position: absolute !important;
     top: 0;
@@ -40,19 +40,17 @@ body, html {
     width: 100%;
     height: 100%;
     z-index: 10;
-    pointer-events: none; /* Karttaa voi liikuttaa taustalla */
+    pointer-events: none;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 16px;
 }
 
-/* Aktivoi kosketukset vain käyttöliittymäpaneeleihin */
 .glass-panel, button {
     pointer-events: auto;
 }
 
-/* Puhdas ja kevyt paneeli ilman raskaita prosessoria kuormittavia suodattimia */
 .glass-panel {
     background: var(--paneeli-vaalea);
     border: 2px solid #e2e8f0;
@@ -178,11 +176,6 @@ main {
     color: #16a34a;
 }
 
-.perilla #target-desc {
-    color: #15803d;
-}
-
-/* Siirretään zoom-napit siististi yläpalkin alta vapaalle alueelle */
 .leaflet-top.leaflet-left {
     top: 100px !important;
     left: 16px !important;
