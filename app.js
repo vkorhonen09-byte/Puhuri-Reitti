@@ -21,11 +21,11 @@ const tolpat = [
         opastus: "Seuraa opasteita ja nauti merimaisemasta."
     },
     {
-        id: 6,
-        nimi: "Puhuri - 6. Piste",
-        lat: 65.729719,
-        lon: 24.551507,
-        opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia."
+        id: 4,
+        nimi: "Puhuri - 4. Piste",
+        lat: 65.730488,
+        lon: 24.554391,
+        opastus: "Kierros jatkuu eteenpäin reitillä."
     },
     {
         id: 5,
@@ -35,11 +35,11 @@ const tolpat = [
         opastus: "Matka jatkuu eteenpäin, seuraa karttaa."
     },
     {
-        id: 4,
-        nimi: "Puhuri - 4. Piste",
-        lat: 65.730488,
-        lon: 24.554391,
-        opastus: "Kierros jatkuu eteenpäin reitillä."
+        id: 6,
+        nimi: "Puhuri - 6. Piste",
+        lat: 65.729719,
+        lon: 24.551507,
+        opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia."
     },
     {
         id: 7,
