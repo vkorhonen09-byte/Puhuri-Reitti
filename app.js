@@ -102,22 +102,38 @@ window.onload = () => {
             }
         ).addTo(map);
 
-        // Reittiviiva
+        fetch("reitti.geojson")
+    .then(response => response.json())
+    .then(data => {
 
-        L.polyline(reittiKoordinaatit, {
-            color: "#0057ff",
-            weight: 6,
-            opacity: 0.9,
-            dashArray: "12, 8",
-            lineCap: "round",
-            lineJoin: "round"
+        const reittiLayer = L.geoJSON(data, {
+
+            style: {
+                color: "#003399",
+                weight: 7,
+                opacity: 0.95,
+                lineCap: "round",
+                lineJoin: "round"
+            }
+
         }).addTo(map);
 
-        // Sovita koko reitti näkyviin
+        map.fitBounds(
+            reittiLayer.getBounds(),
+            {
+                padding: [40, 40]
+            }
+        );
 
-        map.fitBounds(reittiKoordinaatit, {
-            padding: [50, 50]
-        });
+    })
+    .catch(error => {
+
+        console.error(
+            "Reitin lataus epäonnistui",
+            error
+        );
+
+    });
 
         // Tolppamerkit
 
