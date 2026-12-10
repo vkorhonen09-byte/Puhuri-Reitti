@@ -11,42 +11,42 @@ const tolpat = [
         nimi: "Puhuri - 2. Piste",
         lat: 65.726319,
         lon: 24.557847,
-        opastus: "Jatka matkaa eteenpäin reittiä pitkin."
+        opastus: "Havannoi mistä ilmansuunnasta tuuli tulee ja ota hetki iisisti."
     },
     {
         id: 3,
         nimi: "Puhuri - 3. Piste",
         lat: 65.728028,
         lon: 24.554484,
-        opastus: "Seuraa opasteita ja nauti merimaisemasta."
+        opastus: "Nauti merimaisemasta ja katso kauas horisonttiin."
     },
     {
         id: 4,
         nimi: "Puhuri - 4. Piste",
         lat: 65.730561,
         lon: 24.554591,
-        opastus: "Kierros jatkuu eteenpäin reitillä."
+        opastus: "Ihaile rantabulevardia ja vanhoja rakennuksia."
     },
     {
         id: 5,
         nimi: "Puhuri - 5. Piste",
         lat: 65.731770,
         lon: 24.551503,
-        opastus: "Matka jatkuu eteenpäin, seuraa karttaa."
+        opastus: "Ota selfie Kemi veistoksen kanssa."
     },
     {
         id: 6,
         nimi: "Puhuri - 6. Piste",
         lat: 65.729719,
         lon: 24.551507,
-        opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia."
+        opastus: "Kuljeta katsettasi hitaasti horisonttia pitkin."
     },
     {
         id: 7,
         nimi: "Puhuri - 7. Piste",
         lat: 65.727807,
         lon: 24.558872,
-        opastus: "Lähestytään loppua, suuntaa kohti maalia."
+        opastus: "Ihastele metsämaisemaa ja ympäristöä."
     },
     {
         id: 8,
