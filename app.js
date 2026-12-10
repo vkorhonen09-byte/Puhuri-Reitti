@@ -53,7 +53,7 @@ const tolpat = [
         nimi: "Puhuri - Maali",
         lat: 65.727026,
         lon: 24.565439,
-        opastus: "Olet saapunut maaliin! Palauta painot respaan."
+        opastus: "Olet suorittanut reitin! Palauta puhuri respaan."
     }
 ];
 
