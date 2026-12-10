@@ -4,7 +4,7 @@ const tolpat = [
         nimi: "Puhuri - Lähtö",
         lat: 65.726908,
         lon: 24.565566,
-        opastus: "Tervetuloa Puhuri-reitille! Nouda painot respasta."
+        opastus: "Tervetuloa Puhuri-reitille! Nouda puhuri respasta."
     },
     {
         id: 2,
