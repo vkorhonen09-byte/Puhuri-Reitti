@@ -10,8 +10,8 @@ const tolpat = [
         nimi: "Puhuri - Lähtö",
         lat: 65.726890,
         lon: 24.565557,
-        opastus: "Tervetuloa Puhuri-reitille! Nouda painot respasta.",
-        tehtava: "Ota kolme rauhallista hengitystä ja valmistaudu kierrokseen."
+        opastus: "Tervetuloa Puhuri-reitille! Nouda puhuri respasta.",
+        tehtava: "Pyöräytä hartioita, kurkoita kohti taivasta ja ravistele keho hereille."
     },
     {
         id: 2,
@@ -19,7 +19,7 @@ const tolpat = [
         lat: 65.726330,
         lon: 24.557853,
         opastus: "Jatka matkaa eteenpäin reittiä pitkin.",
-        tehtava: "Pysähdy hetkeksi ja kuuntele ympäristön ääniä. Mitä kuulet?"
+        tehtava: "Tunnustele mistä ilmansuunnasta tuuli puhaltaa."
     },
     {
         id: 3,
@@ -27,7 +27,7 @@ const tolpat = [
         lat: 65.728006,
         lon: 24.554334,
         opastus: "Seuraa opasteita ja nauti merimaisemasta.",
-        tehtava: "Tunnustele, mistä ilmansuunnasta tuuli puhaltaa. Hengähdä hetki ja nauti maisemasta."
+        tehtava: "Anna katseesi kulkea kauas merelle ja Hengähdä hetki maisemasta nauttien."
     },
     {
         id: 4,
@@ -35,7 +35,7 @@ const tolpat = [
         lat: 65.729719,
         lon: 24.551507,
         opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia.",
-        tehtava: "Katso ympärillesi ja etsi kolme erilaista luonnon yksityiskohtaa."
+        tehtava: "Ihastele rantabulevardia ja havainnoi vanhoja rakennuksia."
     },
     {
         id: 5,
@@ -43,7 +43,7 @@ const tolpat = [
         lat: 65.731804,
         lon: 24.551622,
         opastus: "Matka jatkuu eteenpäin, seuraa karttaa.",
-        tehtava: "Pysähdy ja tarkkaile ympäröivää maisemaa. Mikä kiinnittää huomiosi?"
+        tehtava: "Ota kuva Kemi veistoksesta puhurin kanssa."
     },
     {
         id: 6,
@@ -51,7 +51,7 @@ const tolpat = [
         lat: 65.730488,
         lon: 24.554391,
         opastus: "Kierros jatkuu eteenpäin reitillä.",
-        tehtava: "Hengitä rauhallisesti sisään ja ulos viisi kertaa."
+        tehtava: "Kuvittele, että saat oman veneen päiväksi. Minne seilaisit ja kenet ottaisit mukaan?"
     },
     {
         id: 7,
@@ -59,15 +59,15 @@ const tolpat = [
         lat: 65.727770,
         lon: 24.558873,
         opastus: "Lähestytään loppua, suuntaa kohti maalia.",
-        tehtava: "Mieti hetki, miltä kehossasi tuntuu kierroksen tässä vaiheessa."
+        tehtava: "Pysähdy seuraavann metsäplun ainaka kuuntelemaan luonnon ääniä."
     },
     {
         id: 8,
         nimi: "Puhuri - Maali",
         lat: 65.727026,
         lon: 24.565439,
-        opastus: "Olet saapunut maaliin! Palauta painot respaan.",
-        tehtava: "Hienoa! Olet suorittanut Puhuri-reitin. Hengähdä rauhassa ja palauta painot respaan."
+        opastus: "Sinä teit sen!! Olet suorittanut Puhuri-reitin.",
+        tehtava: "Hengähdä rauhassa ja palauta puhuri respaan kun olet valmis."
     }
 ];
 
