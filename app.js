@@ -49,13 +49,13 @@ const tolpat = [
             "Pysähdy hetkeksi ja kuuntele ympäristön ääniä. Mitä kuulet?",
 
         liikuntaNimi:
-            "Kyykyt – 15 toistoa",
+            "Puhuri Kyykky",
 
         liikuntaOhje:
-            "1. Aseta jalat hartioiden leveydelle.\n" +
-            "2. Vie lantiota taakse ja koukista polvia.\n" +
-            "3. Laskeudu hallitusti itsellesi sopivaan syvyyteen.\n" +
-            "4. Nouse takaisin seisomaan.\n" +
+            "1. Pidä puhuria rinnan edessä.\n" +
+            "2. Kyykkää kuin istuisit tuolin reunalle.\n" +
+            "3. Nouse rauhallisesti takaisin.\n" +
+            "4. Toista liike viisi kertaa.\n" +
             "5. Toista liike 15 kertaa."
 
     },
