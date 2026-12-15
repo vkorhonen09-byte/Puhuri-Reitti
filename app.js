@@ -8,8 +8,8 @@ const tolpat = [
     {
         id: 1,
         nimi: "Puhuri - Lähtö",
-        lat: 65.737648,
-        lon: 24.562002,
+        lat: 65.735280,
+        lon: 24.570430,
         opastus: "Tervetuloa Puhuri-reitille! Nouda puhuri respasta.",
         tehtava: "Pyöräytä hartioita, kurkoita kohti taivasta ja ravistele keho hereille. Tee punnerrus"
     },
