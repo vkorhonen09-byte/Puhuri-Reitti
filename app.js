@@ -14,8 +14,8 @@ const tolpat = [
 
         nimi: "Puhuri - Lähtö",
 
-        lat: 65.726890,
-        lon: 24.565557,
+        lat: 65.735366,
+        lon: 24.570574,
 
         opastus:
             "Tervetuloa Puhuri-reitille! Nouda puhuri respasta.",
