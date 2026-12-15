@@ -11,7 +11,7 @@ const tolpat = [
         lat: 65.726890,
         lon: 24.565557,
         opastus: "Tervetuloa Puhuri-reitille! Nouda puhuri respasta.",
-        tehtava: "Pyöräytä hartioita, kurkoita kohti taivasta ja ravistele keho hereille."
+        tehtava: "Pyöräytä hartioita, kurkoita kohti taivasta ja ravistele keho hereille. Tee punnerrus"
     },
     {
         id: 2,
