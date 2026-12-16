@@ -25,31 +25,35 @@
 
 <body>
 
-    <!-- Kartta -->
+    <!-- KARTTA -->
 
     <div id="map" aria-label="Puhuri-reitin kartta"></div>
 
-    <!-- Käyttöliittymä -->
+    <!-- KÄYTTÖLIITTYMÄ -->
 
     <div id="app-overlay">
 
-        <header class="glass-panel">
+        <!-- UUSI KOMPAKTI LOGOPALKKI -->
 
-            <!-- UUSI PUHURI-LOGO -->
+        <header class="puhuri-header">
 
-            <img
-                src="puhuri logo.png"
-                alt="Puhuri – Tuulireitti, 2,5 km ja 8 rastia"
-                class="puhuri-logo"
-            >
+            <div class="logo-container">
 
-            <!-- GPS-tilatieto -->
+                <img
+                    src="puhuri logo.png"
+                    alt="Puhuri – Tuulireitti, 2,5 km ja 8 rastia"
+                    class="puhuri-logo"
+                >
+
+            </div>
 
             <p id="gps-status" role="status">
                 Ladataan karttaa...
             </p>
 
         </header>
+
+        <!-- REITIN TIEDOT -->
 
         <main>
 
@@ -60,8 +64,6 @@
             >
                 Käynnistä reitti
             </button>
-
-            <!-- Seuraavan rastin tiedot -->
 
             <section
                 id="info-card"
@@ -89,7 +91,7 @@
 
     </div>
 
-    <!-- Rastin tehtäväikkuna -->
+    <!-- RASTIN TEHTÄVÄIKKUNA -->
 
     <div
         id="task-modal"
@@ -111,13 +113,13 @@
                 Olet saapunut rastille!
             </h2>
 
-            <!-- Ympäristötehtävä -->
+            <!-- YMPÄRISTÖTEHTÄVÄ -->
 
             <h3>🌬️ TUNNE TUULI</h3>
 
             <p id="task-text"></p>
 
-            <!-- Liikuntatehtävä -->
+            <!-- LIIKUNTATEHTÄVÄ -->
 
             <div class="physical-task">
 
@@ -134,14 +136,14 @@
 
             </div>
 
-            <!-- Kävelyohje -->
+            <!-- KÄVELYOHJE -->
 
             <div
                 id="walking-instructions"
                 class="walking-task"
             ></div>
 
-            <!-- Jatkamispainike -->
+            <!-- JATKAMISPAINIKE -->
 
             <button
                 id="next-task-btn"
@@ -155,7 +157,7 @@
 
     </div>
 
-    <!-- Äänimerkki -->
+    <!-- ÄÄNIMERKKI -->
 
     <audio
         id="ping-sound"
@@ -163,7 +165,7 @@
         preload="auto"
     ></audio>
 
-    <!-- JavaScript -->
+    <!-- JAVASCRIPT -->
 
     <script src="app.js"></script>
 
