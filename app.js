@@ -405,7 +405,7 @@ function kaynnistaGPS() {
 
   startBtn.disabled = true;
   startBtn.textContent =
-    "🔄 Odotetaan GPS-sijaintia...";
+    "Odotetaan GPS-sijaintia...";
 
   infoCard.classList.remove("hidden");
 
