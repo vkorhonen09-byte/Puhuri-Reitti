@@ -1,72 +1,171 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tuulireitti Puhuri</title>
 
-  <link rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="style.css">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Puhuri – Tuulireitti</title>
+
+    <!-- Leaflet-karttakirjasto -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <div id="map" aria-label="Puhuri-reitin kartta"></div>
 
-  <div id="app-overlay">
-    <header class="glass-panel">
-      <h1>Tuulireitti Puhuri</h1>
-      <p id="gps-status" role="status">Ladataan karttaa...</p>
-    </header>
+    <!-- Kartta -->
 
-    <main>
-      <button id="start-gps-btn" class="action-btn" type="button">
-        Käynnistä reitti
-      </button>
+    <div id="map" aria-label="Puhuri-reitin kartta"></div>
 
-      <section id="info-card" class="glass-panel hidden"
-               aria-label="Seuraava rasti">
-        <span class="status-badge">Seuraava kohde</span>
-        <h2 id="target-name">---</h2>
+    <!-- Käyttöliittymä -->
 
-        <div class="distance-display">
-          <span id="distance-tag">---</span>
-        </div>
+    <div id="app-overlay">
 
-        <p id="target-desc">Ladataan reittiohjeita...</p>
-      </section>
-    </main>
-  </div>
+        <header class="glass-panel">
 
-  <!-- Rastin tehtäväikkuna -->
-  <div id="task-modal" class="modal hidden"
-       role="dialog" aria-modal="true"
-       aria-labelledby="task-title"
-       aria-describedby="task-text">
+            <!-- UUSI PUHURI-LOGO -->
 
-    <section class="task-panel">
-      <p id="task-progress" class="task-progress"></p>
-      <h2 id="task-title">Olet saapunut rastille!</h2>
+            <img
+                src="puhuri logo.png"
+                alt="Puhuri – Tuulireitti, 2,5 km ja 8 rastia"
+                class="puhuri-logo"
+            >
 
-      <h3>🌬️ TUNNE TUULI</h3>
-      <p id="task-text"></p>
+            <!-- GPS-tilatieto -->
 
-      <div class="physical-task">
-        <strong>💪 HERÄTÄ VOIMASI</strong>
-        <p id="exercise-name" class="exercise-name"></p>
-        <p id="exercise-instructions"></p>
-      </div>
+            <p id="gps-status" role="status">
+                Ladataan karttaa...
+            </p>
 
-      <div id="walking-instructions" class="walking-task"></div>
+        </header>
 
-      <button id="next-task-btn" class="action-btn" type="button">
-        ✅ Selvä, jatketaan!
-      </button>
-    </section>
-  </div>
+        <main>
 
-  <audio id="ping-sound" src="ping.mp3" preload="auto"></audio>
-  <script src="app.js"></script>
+            <button
+                id="start-gps-btn"
+                class="action-btn"
+                type="button"
+            >
+                Käynnistä reitti
+            </button>
+
+            <!-- Seuraavan rastin tiedot -->
+
+            <section
+                id="info-card"
+                class="glass-panel hidden"
+                aria-label="Seuraava rasti"
+            >
+
+                <span class="status-badge">
+                    Seuraava kohde
+                </span>
+
+                <h2 id="target-name">---</h2>
+
+                <div class="distance-display">
+                    <span id="distance-tag">---</span>
+                </div>
+
+                <p id="target-desc">
+                    Ladataan reittiohjeita...
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Rastin tehtäväikkuna -->
+
+    <div
+        id="task-modal"
+        class="modal hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="task-title"
+        aria-describedby="task-text"
+    >
+
+        <section class="task-panel">
+
+            <p
+                id="task-progress"
+                class="task-progress"
+            ></p>
+
+            <h2 id="task-title">
+                Olet saapunut rastille!
+            </h2>
+
+            <!-- Ympäristötehtävä -->
+
+            <h3>🌬️ TUNNE TUULI</h3>
+
+            <p id="task-text"></p>
+
+            <!-- Liikuntatehtävä -->
+
+            <div class="physical-task">
+
+                <strong>
+                    💪 HERÄTÄ VOIMASI
+                </strong>
+
+                <p
+                    id="exercise-name"
+                    class="exercise-name"
+                ></p>
+
+                <p id="exercise-instructions"></p>
+
+            </div>
+
+            <!-- Kävelyohje -->
+
+            <div
+                id="walking-instructions"
+                class="walking-task"
+            ></div>
+
+            <!-- Jatkamispainike -->
+
+            <button
+                id="next-task-btn"
+                class="action-btn"
+                type="button"
+            >
+                ✅ Selvä, jatketaan!
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- Äänimerkki -->
+
+    <audio
+        id="ping-sound"
+        src="ping.mp3"
+        preload="auto"
+    ></audio>
+
+    <!-- JavaScript -->
+
+    <script src="app.js"></script>
+
 </body>
 </html>
