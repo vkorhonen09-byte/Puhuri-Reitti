@@ -46,7 +46,9 @@ const tolpat = [
             "Jatka matkaa eteenpäin reittiä pitkin.",
 
         tehtava:
-            "Pysähdy hetkeksi ja kuuntele ympäristön ääniä. Mitä kuulet?",
+            "Tuulta ei näe, mutta sen tuntee.\n" +
+            "Miten sinä tunnet tuulen?.\n" +
+            "Anna päivän tuulelle nimi!"
 
         liikuntaNimi:
             "Puhuri Kyykky",
@@ -55,8 +57,7 @@ const tolpat = [
             "1. Pidä puhuria rinnan edessä.\n" +
             "2. Kyykkää kuin istuisit tuolin reunalle.\n" +
             "3. Nouse rauhallisesti takaisin.\n" +
-            "4. Toista liike viisi kertaa.\n" +
-            "5. Toista liike 15 kertaa."
+            "4. Toista liike 5-10 kertaa."
 
     },
 
