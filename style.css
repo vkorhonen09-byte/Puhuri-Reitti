@@ -1,9 +1,16 @@
+/* ========================================
+   PUHURI – TUULIREITTI
+   ULKOASU
+======================================== */
+
 :root {
     --brand: #003399;
     --ink: #0f172a;
     --muted: #475569;
     --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
+
+/* PERUSASETUKSET */
 
 * {
     box-sizing: border-box;
@@ -51,6 +58,7 @@ body {
 #app-overlay {
     position: absolute;
     inset: 0;
+
     z-index: 10;
 
     pointer-events: none;
@@ -59,15 +67,15 @@ body {
     flex-direction: column;
     justify-content: space-between;
 
-    padding: 16px;
+    padding: 12px;
 
     padding-top: max(
-        16px,
+        12px,
         env(safe-area-inset-top)
     );
 
     padding-bottom: max(
-        16px,
+        12px,
         env(safe-area-inset-bottom)
     );
 }
@@ -94,45 +102,96 @@ button {
 }
 
 /* ========================================
-   UUSI PUHURI-LOGO
+   PUHURI-LOGON YLÄPALKKI
 ======================================== */
 
-header.glass-panel {
+.puhuri-header {
+    width: 100%;
+    max-width: 400px;
+
+    margin: 0 auto;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
     text-align: center;
-
-    padding: 8px 12px 10px;
-
-    border-top: none;
-
-    background: #ffffff;
 }
 
+/*
+   Logon näkyvä alue.
+
+   Alkuperäisessä PNG-kuvassa on paljon
+   valkoista tilaa ylä- ja alapuolella.
+
+   Tämä rajaa ylimääräisen tilan pois.
+*/
+
+.logo-container {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 3.15 / 1;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: transparent;
+}
+
+/*
+   Kuva keskitetään rajattuun alueeseen.
+
+   Näin näkyviin jää varsinainen logo
+   eikä koko valkoinen kuvapohja.
+*/
+
 .puhuri-logo {
+    position: absolute;
+
     display: block;
 
     width: 100%;
-    max-width: 360px;
-
     height: auto;
 
-    margin: 0 auto;
+    max-width: none;
+
+    left: 0;
+    top: 50%;
+
+    transform: translateY(-50%);
 
     object-fit: contain;
 }
 
-/* GPS-tilatieto logon alapuolella */
+/* ========================================
+   GPS-TILATIETO
+======================================== */
 
-#gps-status {
-    margin-top: 4px;
+.puhuri-header #gps-status {
+    display: inline-block;
 
-    text-align: center;
+    margin-top: 5px;
 
-    color: var(--muted);
+    padding: 5px 12px;
 
-    font-size: 0.8rem;
-    font-weight: 500;
+    background: rgba(255, 255, 255, 0.95);
+
+    border-radius: 20px;
+
+    color: #003399;
+
+    font-size: 0.75rem;
+    font-weight: 600;
 
     line-height: 1.4;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* ========================================
@@ -151,6 +210,7 @@ main {
     gap: 12px;
 
     max-height: 52vh;
+
     overflow-y: auto;
 }
 
@@ -197,9 +257,11 @@ main {
 }
 
 @media (hover: hover) {
+
     .action-btn:hover:not(:disabled) {
         filter: brightness(1.05);
     }
+
 }
 
 button:focus-visible {
@@ -237,6 +299,7 @@ button:focus-visible {
 
 .distance-display {
     margin: 10px 0;
+
     text-align: center;
 }
 
@@ -250,10 +313,13 @@ button:focus-visible {
 
 #target-desc {
     line-height: 1.4;
+
     color: var(--muted);
 
     white-space: pre-line;
 }
+
+/* PIILOTETUT ELEMENTIT */
 
 .hidden {
     display: none !important;
@@ -270,6 +336,7 @@ button:focus-visible {
 
 .perilla .status-badge {
     color: #15803d;
+
     background: rgba(34, 197, 94, 0.1);
 }
 
@@ -282,12 +349,13 @@ button:focus-visible {
 ======================================== */
 
 .leaflet-top.leaflet-left {
-    top: 110px;
+    top: 145px;
     left: 16px;
 }
 
 .leaflet-bar {
     border: none !important;
+
     box-shadow: var(--shadow) !important;
 }
 
@@ -317,6 +385,7 @@ button:focus-visible {
     max-width: 430px;
 
     max-height: calc(100dvh - 32px);
+
     overflow-y: auto;
 
     background: #ffffff;
@@ -344,6 +413,7 @@ button:focus-visible {
 
 .task-panel h2 {
     font-size: 1.45rem;
+
     margin-bottom: 18px;
 }
 
@@ -357,6 +427,7 @@ button:focus-visible {
 
 #task-text {
     line-height: 1.55;
+
     margin-bottom: 16px;
 
     white-space: pre-line;
@@ -381,11 +452,13 @@ button:focus-visible {
 
 .physical-task {
     background: #eff6ff;
+
     color: #1e3a8a;
 }
 
 .walking-task {
     background: #f0fdf4;
+
     color: #166534;
 
     font-size: 0.95rem;
@@ -409,6 +482,7 @@ button:focus-visible {
     }
 
     .leaflet-top.leaflet-left {
-        top: 95px;
+        top: 130px;
     }
+
 }
