@@ -4,8 +4,8 @@
 ======================================== */
 
 :root {
-    --brand: #00A6D6;
-    --brand-dark: #003399;
+    --brand: #062B4D;
+    --brand-dark: #062B4D;
     --ink: #0f172a;
     --muted: #475569;
     --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
@@ -53,32 +53,33 @@ body {
 }
 
 /* ========================================
-   REITTIVIIVA – PUHURIN VAALEANSININEN
+   REITTIVIIVA – PUHURIN TUMMANSININEN
 ======================================== */
 
-/* GeoJSON-reitin väri */
+/* Leafletin SVG-reittiviivan väri */
 
 .leaflet-overlay-pane path.leaflet-interactive {
-    stroke: #00A6D6 !important;
+    stroke: #062B4D !important;
 }
 
-/* GPS:n tarkkuusympyrä säilyy sinisenä */
+/* GPS:n tarkkuusympyrän oma väri */
+
 .leaflet-overlay-pane path.leaflet-interactive[fill-opacity="0.12"] {
     stroke: #003399 !important;
 }
 
 /* ========================================
-   RASTIPISTEET – PUHURIN VAALEANSININEN
+   RASTIPISTEET 1–8
 ======================================== */
 
 .kemi-marker > div {
-    background: #00A6D6 !important;
+    background: #062B4D !important;
     color: #ffffff !important;
 
     border: 2px solid #ffffff !important;
 
     box-shadow:
-        0 2px 6px rgba(0, 51, 153, 0.35) !important;
+        0 2px 6px rgba(6, 43, 77, 0.35) !important;
 }
 
 /* ========================================
@@ -229,7 +230,7 @@ main {
 }
 
 /* ========================================
-   PAINIKKEET – PUHURIN VAALEANSININEN
+   PAINIKKEET – PUHURIN TUMMANSININEN
 ======================================== */
 
 .action-btn {
@@ -247,10 +248,10 @@ main {
 
     color: #ffffff;
 
-    background: #00A6D6;
+    background: #062B4D;
 
     box-shadow:
-        0 6px 15px rgba(0, 166, 214, 0.3);
+        0 6px 15px rgba(6, 43, 77, 0.3);
 
     transition:
         transform 0.2s ease,
@@ -269,7 +270,7 @@ main {
 @media (hover: hover) {
 
     .action-btn:hover:not(:disabled) {
-        filter: brightness(0.92);
+        filter: brightness(1.15);
     }
 
 }
@@ -295,7 +296,7 @@ button:focus-visible {
 
     color: var(--brand-dark);
 
-    background: rgba(0, 166, 214, 0.12);
+    background: rgba(6, 43, 77, 0.1);
 
     margin-bottom: 6px;
 }
