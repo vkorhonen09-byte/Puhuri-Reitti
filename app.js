@@ -10,6 +10,7 @@ const ALOITUSOHJE =
     "Voit välillä kantaa sitä kantohihnan avulla. " +
     "Tarkista puhelin vain pysähtyneenä.";
 
+
 // ========================================
 // RASTIT JA TEHTÄVÄT
 // ========================================
@@ -249,20 +250,28 @@ const tolpat = [
     }
 ];
 
+
 // ========================================
 // ASETUKSET
 // ========================================
 
 const REAGOINTI_ETAISYYS = 15;
 
-// Kemin alueen alustavat rajat
+// Kemin alueen rajat
 const KEMI_RAJAT = [
     [65.69, 24.48],
     [65.77, 24.65]
 ];
 
-// Estetään liian kauas zoomaaminen
-const MIN_ZOOM = 14;
+// Sallitaan hieman kauemmas zoomaaminen
+const MIN_ZOOM = 13;
+
+// Kartan liikkumisrajojen joustavuus
+const KARTAN_JOUSTAVUUS = 0.3;
+
+// Reitin ympärille jätettävä lisätila
+const REITIN_MARGINAALI = 0.75;
+
 
 // ========================================
 // MUUTTUJAT
@@ -301,6 +310,7 @@ let nextTaskBtn;
 let exerciseName;
 let exerciseInstructions;
 
+
 // ========================================
 // PALAUTA KOKO REITTI NÄKYVIIN
 // ========================================
@@ -322,6 +332,7 @@ function palautaReittiNakyviin() {
         animate: true
     });
 }
+
 
 // ========================================
 // SOVELLUKSEN ALUSTUS
@@ -357,21 +368,31 @@ window.addEventListener("DOMContentLoaded", () => {
         }
 
         // ========================================
-        // KARTAN ALUSTUS
+        // SULAVAMPI KARTAN ALUSTUS
         // ========================================
 
         map = L.map("map", {
 
             maxBounds: L.latLngBounds(KEMI_RAJAT),
 
-            maxBoundsViscosity: 1,
+            maxBoundsViscosity: KARTAN_JOUSTAVUUS,
 
             minZoom: MIN_ZOOM,
 
-            maxZoom: 19
+            maxZoom: 19,
+
+            zoomSnap: 0.5,
+
+            zoomDelta: 0.5,
+
+            inertia: true,
+
+            inertiaDeceleration: 2500
         });
 
-        // OpenStreetMap
+        // ========================================
+        // OPENSTREETMAP
+        // ========================================
 
         L.tileLayer(
             "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -381,7 +402,7 @@ window.addEventListener("DOMContentLoaded", () => {
             }
         ).addTo(map);
 
-        // Alustava näkymä
+        // Alustava karttanäkymä
 
         map.fitBounds(
             L.latLngBounds(
@@ -429,16 +450,19 @@ window.addEventListener("DOMContentLoaded", () => {
 
                     reittiRajat = rajat;
 
-                    // Rajataan kartta reitin ympärille
-                    // 20 % lisätilalla
+                    // ========================================
+                    // JOUSTAVAMMAT REITTIRAJAT
+                    // ========================================
 
                     map.setMaxBounds(
-                        rajat.pad(0.20)
+                        rajat.pad(REITIN_MARGINAALI)
                     );
 
-                    map.options.maxBoundsViscosity = 1;
+                    map.options.maxBoundsViscosity =
+                        KARTAN_JOUSTAVUUS;
 
                     // Näytetään koko reitti
+
                     if (!gpsSaatiin) {
                         palautaReittiNakyviin();
                     }
@@ -584,6 +608,7 @@ window.addEventListener("DOMContentLoaded", () => {
     );
 });
 
+
 // ========================================
 // SEURAAVAN RASTIN NÄYTTÄMINEN
 // ========================================
@@ -624,6 +649,7 @@ function naytaSeuraavaKohde(kavelyOhje = "") {
             "Etsitään GPS-sijaintia...";
     }
 }
+
 
 // ========================================
 // GPS:N KÄYNNISTÄMINEN
@@ -691,6 +717,7 @@ function kaynnistaGPS() {
             "🔄 Yritä uudelleen";
     }
 }
+
 
 // ========================================
 // GPS-SIJAINNIN PÄIVITYS
@@ -773,6 +800,7 @@ function paivitaReaaliaikainenSijainti(position) {
         avaaRastitehtava();
     }
 }
+
 
 // ========================================
 // RASTIN TEHTÄVÄIKKUNA
@@ -870,6 +898,7 @@ function avaaRastitehtava() {
     }
 }
 
+
 // ========================================
 // SEURAAVAAN RASTIIN SIIRTYMINEN
 // ========================================
@@ -928,6 +957,7 @@ function jatkaSeuraavaanRastiin() {
     );
 }
 
+
 // ========================================
 // ETÄISYYDEN LASKENTA
 // ========================================
@@ -953,6 +983,7 @@ function laskeEtaisyys(lat1, lon1, lat2, lon2) {
         Math.sqrt(1 - a)
     );
 }
+
 
 // ========================================
 // GPS-VIRHEIDEN KÄSITTELY
