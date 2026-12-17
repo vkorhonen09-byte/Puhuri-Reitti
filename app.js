@@ -1,5 +1,21 @@
 // ========================================
-// PUHURI - TUULIREITTI
+// PUHURI – TUULIREITTI
+// ========================================
+
+const PUHURI_SININEN = "#0866B1";
+
+const REAGOINTI_ETAISYYS = 15;
+
+const KEMI_RAJAT = [
+    [65.69, 24.48],
+    [65.77, 24.65]
+];
+
+const MIN_ZOOM = 13;
+const REITIN_MARGINAALI = 0.75;
+
+// ========================================
+// ALOITUSOHJE
 // ========================================
 
 const ALOITUSOHJE =
@@ -9,7 +25,6 @@ const ALOITUSOHJE =
     "ja kokeile erilaisia liikkeitä. " +
     "Voit välillä kantaa sitä kantohihnan avulla. " +
     "Tarkista puhelin vain pysähtyneenä.";
-
 
 // ========================================
 // RASTIT JA TEHTÄVÄT
@@ -250,29 +265,6 @@ const tolpat = [
     }
 ];
 
-
-// ========================================
-// ASETUKSET
-// ========================================
-
-const REAGOINTI_ETAISYYS = 15;
-
-// Kemin alueen rajat
-const KEMI_RAJAT = [
-    [65.69, 24.48],
-    [65.77, 24.65]
-];
-
-// Sallitaan hieman kauemmas zoomaaminen
-const MIN_ZOOM = 13;
-
-// Kartan liikkumisrajojen joustavuus
-const KARTAN_JOUSTAVUUS = 0.3;
-
-// Reitin ympärille jätettävä lisätila
-const REITIN_MARGINAALI = 0.75;
-
-
 // ========================================
 // MUUTTUJAT
 // ========================================
@@ -310,32 +302,8 @@ let nextTaskBtn;
 let exerciseName;
 let exerciseInstructions;
 
-
 // ========================================
-// PALAUTA KOKO REITTI NÄKYVIIN
-// ========================================
-
-function palautaReittiNakyviin() {
-
-    if (!map) {
-        return;
-    }
-
-    const rajat = reittiRajat ||
-        L.latLngBounds(
-            tolpat.map(t => [t.lat, t.lon])
-        );
-
-    map.fitBounds(rajat, {
-        padding: [40, 40],
-        maxZoom: 15,
-        animate: true
-    });
-}
-
-
-// ========================================
-// SOVELLUKSEN ALUSTUS
+// KARTAN ALUSTUS
 // ========================================
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -367,15 +335,13 @@ window.addEventListener("DOMContentLoaded", () => {
             throw new Error("Leaflet ei latautunut");
         }
 
-        // ========================================
-        // SULAVAMPI KARTAN ALUSTUS
-        // ========================================
+        // SULAVA KARTTA
 
         map = L.map("map", {
 
             maxBounds: L.latLngBounds(KEMI_RAJAT),
 
-            maxBoundsViscosity: KARTAN_JOUSTAVUUS,
+            maxBoundsViscosity: 0.3,
 
             minZoom: MIN_ZOOM,
 
@@ -390,9 +356,7 @@ window.addEventListener("DOMContentLoaded", () => {
             inertiaDeceleration: 2500
         });
 
-        // ========================================
         // OPENSTREETMAP
-        // ========================================
 
         L.tileLayer(
             "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -402,7 +366,7 @@ window.addEventListener("DOMContentLoaded", () => {
             }
         ).addTo(map);
 
-        // Alustava karttanäkymä
+        // ALUSTAVA NÄKYMÄ
 
         map.fitBounds(
             L.latLngBounds(
@@ -414,7 +378,7 @@ window.addEventListener("DOMContentLoaded", () => {
         );
 
         // ========================================
-        // GEOJSON-REITIN LATAUS
+        // SININEN REITTIVIIVA
         // ========================================
 
         fetch("reitti.geojson")
@@ -435,7 +399,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 reittiLayer = L.geoJSON(data, {
 
                     style: {
-                        color: "#003399",
+                        color: PUHURI_SININEN,
                         weight: 7,
                         opacity: 0.95,
                         lineCap: "round",
@@ -450,21 +414,17 @@ window.addEventListener("DOMContentLoaded", () => {
 
                     reittiRajat = rajat;
 
-                    // ========================================
-                    // JOUSTAVAMMAT REITTIRAJAT
-                    // ========================================
-
                     map.setMaxBounds(
                         rajat.pad(REITIN_MARGINAALI)
                     );
 
-                    map.options.maxBoundsViscosity =
-                        KARTAN_JOUSTAVUUS;
-
-                    // Näytetään koko reitti
+                    map.options.maxBoundsViscosity = 0.3;
 
                     if (!gpsSaatiin) {
-                        palautaReittiNakyviin();
+                        map.fitBounds(rajat, {
+                            padding: [40, 40],
+                            maxZoom: 15
+                        });
                     }
                 }
             })
@@ -483,7 +443,7 @@ window.addEventListener("DOMContentLoaded", () => {
             });
 
         // ========================================
-        // RASTIMERKIT
+        // SINISET RASTIPISTEET
         // ========================================
 
         tolpat.forEach((tolppa, index) => {
@@ -494,7 +454,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
                 html: `
                     <div style="
-                        background: #003399;
+                        background: ${PUHURI_SININEN};
                         color: white;
                         width: 32px;
                         height: 32px;
@@ -505,7 +465,7 @@ window.addEventListener("DOMContentLoaded", () => {
                         font-weight: bold;
                         font-size: 15px;
                         border: 2px solid white;
-                        box-shadow: 0 2px 6px rgba(0,0,0,.35);
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.35);
                     ">
                         ${index + 1}
                     </div>
@@ -522,58 +482,6 @@ window.addEventListener("DOMContentLoaded", () => {
             .addTo(map)
             .bindPopup(tolppa.nimi);
         });
-
-        // ========================================
-        // NÄYTÄ REITTI -PAINIKE
-        // ========================================
-
-        const PalautaKontrolli = L.Control.extend({
-
-            options: {
-                position: "topright"
-            },
-
-            onAdd() {
-
-                const button = L.DomUtil.create(
-                    "button",
-                    "leaflet-bar"
-                );
-
-                button.type = "button";
-
-                button.textContent =
-                    "📍 Näytä reitti";
-
-                button.title =
-                    "Palauta koko Puhuri-reitti näkyviin";
-
-                button.style.cssText = `
-                    background: white;
-                    border: 0;
-                    border-radius: 8px;
-                    padding: 10px;
-                    font-weight: 700;
-                    color: #003399;
-                    cursor: pointer;
-                    box-shadow: 0 2px 8px #0003;
-                `;
-
-                L.DomEvent.disableClickPropagation(button);
-
-                L.DomEvent.on(
-                    button,
-                    "click",
-                    palautaReittiNakyviin
-                );
-
-                return button;
-            }
-        });
-
-        map.addControl(
-            new PalautaKontrolli()
-        );
 
         gpsStatus.textContent =
             "Kartta valmis. Paina Käynnistä reitti.";
@@ -608,16 +516,13 @@ window.addEventListener("DOMContentLoaded", () => {
     );
 });
 
-
 // ========================================
-// SEURAAVAN RASTIN NÄYTTÄMINEN
+// SEURAAVA RASTI
 // ========================================
 
 function naytaSeuraavaKohde(kavelyOhje = "") {
 
-    if (reittiValmis) {
-        return;
-    }
+    if (reittiValmis) return;
 
     const kohde = tolpat[nykyinenTolppaIndex];
 
@@ -650,16 +555,13 @@ function naytaSeuraavaKohde(kavelyOhje = "") {
     }
 }
 
-
 // ========================================
-// GPS:N KÄYNNISTÄMINEN
+// GPS:N KÄYNNISTYS
 // ========================================
 
 function kaynnistaGPS() {
 
-    if (reittiKaynnissa || reittiValmis) {
-        return;
-    }
+    if (reittiKaynnissa || reittiValmis) return;
 
     if (!navigator.geolocation) {
 
@@ -718,16 +620,13 @@ function kaynnistaGPS() {
     }
 }
 
-
 // ========================================
 // GPS-SIJAINNIN PÄIVITYS
 // ========================================
 
 function paivitaReaaliaikainenSijainti(position) {
 
-    if (!reittiKaynnissa || reittiValmis) {
-        return;
-    }
+    if (!reittiKaynnissa || reittiValmis) return;
 
     const lat = position.coords.latitude;
     const lon = position.coords.longitude;
@@ -780,9 +679,7 @@ function paivitaReaaliaikainenSijainti(position) {
         userCircle.setRadius(accuracy);
     }
 
-    if (tehtavaAuki) {
-        return;
-    }
+    if (tehtavaAuki) return;
 
     const kohde = tolpat[nykyinenTolppaIndex];
 
@@ -801,16 +698,13 @@ function paivitaReaaliaikainenSijainti(position) {
     }
 }
 
-
 // ========================================
 // RASTIN TEHTÄVÄIKKUNA
 // ========================================
 
 function avaaRastitehtava() {
 
-    if (tehtavaAuki || reittiValmis) {
-        return;
-    }
+    if (tehtavaAuki || reittiValmis) return;
 
     tehtavaAuki = true;
 
@@ -841,8 +735,6 @@ function avaaRastitehtava() {
 
     exerciseInstructions.textContent =
         kohde.liikuntaOhje;
-
-    // Seuraavan kävelyosuuden ohje
 
     let kavely = document.getElementById(
         "walking-instructions"
@@ -898,16 +790,13 @@ function avaaRastitehtava() {
     }
 }
 
-
 // ========================================
 // SEURAAVAAN RASTIIN SIIRTYMINEN
 // ========================================
 
 function jatkaSeuraavaanRastiin() {
 
-    if (!tehtavaAuki) {
-        return;
-    }
+    if (!tehtavaAuki) return;
 
     taskModal.classList.add("hidden");
 
@@ -957,7 +846,6 @@ function jatkaSeuraavaanRastiin() {
     );
 }
 
-
 // ========================================
 // ETÄISYYDEN LASKENTA
 // ========================================
@@ -984,16 +872,13 @@ function laskeEtaisyys(lat1, lon1, lat2, lon2) {
     );
 }
 
-
 // ========================================
 // GPS-VIRHEIDEN KÄSITTELY
 // ========================================
 
 function virheGPS(error) {
 
-    if (reittiValmis) {
-        return;
-    }
+    if (reittiValmis) return;
 
     const messages = {
         1: "Salli sijaintioikeus selaimen asetuksista.",
