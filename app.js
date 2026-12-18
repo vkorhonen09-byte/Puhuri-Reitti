@@ -3,7 +3,6 @@
 // ========================================
 
 const PUHURI_SININEN = "#0866B1";
-
 const REAGOINTI_ETAISYYS = 15;
 
 const KEMI_RAJAT = [
@@ -14,10 +13,6 @@ const KEMI_RAJAT = [
 const MIN_ZOOM = 13;
 const REITIN_MARGINAALI = 0.75;
 
-// ========================================
-// ALOITUSOHJE
-// ========================================
-
 const ALOITUSOHJE =
     "Valitse itsellesi sopivan painoinen Puhuri. " +
     "Tee liikkeet oman jaksamisesi mukaan. " +
@@ -27,7 +22,7 @@ const ALOITUSOHJE =
     "Tarkista puhelin vain pysähtyneenä.";
 
 // ========================================
-// RASTIT JA TEHTÄVÄT
+// RASTIT
 // ========================================
 
 const tolpat = [
@@ -36,232 +31,96 @@ const tolpat = [
         nimi: "Puhuri käynnistyy!",
         lat: 65.735480,
         lon: 24.570717,
-
-        opastus:
-            "Tervetuloa Puhuri-reitille! Nouda Puhuri respasta.",
-
-        tehtava:
-            "Valmiina matkaan? Pyöräytä hartioita, " +
-            "kurkota kohti taivasta ja ravistele keho hereille. " +
-            "Nyt mennään!",
-
+        opastus: "Tervetuloa Puhuri-reitille! Nouda Puhuri respasta.",
+        tehtava: "Valmiina matkaan? Pyöräytä hartioita, kurkota kohti taivasta ja ravistele keho hereille. Nyt mennään!",
         liikuntaNimi: "Alkulämmittely",
-
-        liikuntaOhje:
-            "Pyöräytä hartioita, kurkota kohti taivasta " +
-            "ja ravistele keho hereille.",
-
+        liikuntaOhje: "Pyöräytä hartioita, kurkota kohti taivasta ja ravistele keho hereille.",
         kavelyOtsikko: "1 → 2 | Löydä rytmisi",
-
-        kavelyOhje:
-            "Lähde rauhallisesti liikkeelle. " +
-            "Lisää vähitellen vauhtia ja löydä oma reipas rytmisi. " +
-            "Miltä tuuli tuntuu kasvoillasi?"
+        kavelyOhje: "Lähde rauhallisesti liikkeelle. Lisää vähitellen vauhtia ja löydä oma reipas rytmisi. Miltä tuuli tuntuu kasvoillasi?"
     },
-
     {
         id: 2,
         nimi: "Tuulen viesti",
         lat: 65.726330,
         lon: 24.557853,
-
-        opastus:
-            "Jatka matkaa eteenpäin reittiä pitkin.",
-
-        tehtava:
-            "Tuulta ei näe, mutta sen tuntee. " +
-            "Miten tunnet tuulen? Nimeä päivän tuuli!",
-
+        opastus: "Jatka matkaa eteenpäin reittiä pitkin.",
+        tehtava: "Tuulta ei näe, mutta sen tuntee. Miten tunnet tuulen? Nimeä päivän tuuli!",
         liikuntaNimi: "Puhurin kyykky",
-
-        liikuntaOhje:
-            "Pidä Puhuria rinnan edessä. " +
-            "Kyykkää kuin istuisit tuolin reunalle. " +
-            "Nouse rauhallisesti takaisin.",
-
+        liikuntaOhje: "Pidä Puhuria rinnan edessä. Kyykkää kuin istuisit tuolin reunalle. Nouse rauhallisesti takaisin.",
         kavelyOtsikko: "2 → 3 | Herätä voimasi",
-
-        kavelyOhje:
-            "Kävele tavallista reippaammin. " +
-            "Anna askelten tihentyä ja hengityksen hieman kiihtyä. " +
-            "Tunnetko tuulen vastuksen?"
+        kavelyOhje: "Kävele tavallista reippaammin. Anna askelten tihentyä ja hengityksen hieman kiihtyä. Tunnetko tuulen vastuksen?"
     },
-
     {
         id: 3,
         nimi: "Horisontti",
         lat: 65.728006,
         lon: 24.554334,
-
-        opastus:
-            "Seuraa opasteita ja nauti merimaisemasta.",
-
-        tehtava:
-            "Katso kauas merelle. " +
-            "Mitä kuvittelet horisontin takana odottavan? " +
-            "Anna ajatusten lentää!",
-
+        opastus: "Seuraa opasteita ja nauti merimaisemasta.",
+        tehtava: "Katso kauas merelle. Mitä kuvittelet horisontin takana odottavan? Anna ajatusten lentää!",
         liikuntaNimi: "Puhurin pystypunnerrus",
-
-        liikuntaOhje:
-            "Pidä Puhuria hartioiden korkeudella. " +
-            "Työnnä se hallitusti pään yläpuolelle " +
-            "ja laske takaisin.",
-
+        liikuntaOhje: "Pidä Puhuria hartioiden korkeudella. Työnnä se hallitusti pään yläpuolelle ja laske takaisin.",
         kavelyOtsikko: "3 → 4 | Tuulen aallot",
-
-        kavelyOhje:
-            "Vaihtele reipasta ja rauhallista kävelyä " +
-            "kuin meren aallot. " +
-            "Millaisia ääniä tuuli saa aikaan?"
+        kavelyOhje: "Vaihtele reipasta ja rauhallista kävelyä kuin meren aallot. Millaisia ääniä tuuli saa aikaan?"
     },
-
     {
         id: 4,
         nimi: "Kapteeni Puhuri",
         lat: 65.729719,
         lon: 24.551507,
-
-        opastus:
-            "Kierros jatkuu, siirry kohti seuraavaa rastia.",
-
-        tehtava:
-            "Tänään sinä olet kapteeni! " +
-            "Minne seilaisit omalla veneelläsi " +
-            "ja kenet ottaisit mukaan?",
-
+        opastus: "Kierros jatkuu, siirry kohti seuraavaa rastia.",
+        tehtava: "Tänään sinä olet kapteeni! Minne seilaisit omalla veneelläsi ja kenet ottaisit mukaan?",
         liikuntaNimi: "Puhurin vuoroaskel",
-
-        liikuntaOhje:
-            "Pidä Puhuria rinnan edessä. " +
-            "Astu toinen jalka eteen ja työnnä samalla " +
-            "Puhuri suorille käsille. " +
-            "Palauta Puhuri rinnalle ja astu takaisin. " +
-            "Vaihda jalkaa.",
-
+        liikuntaOhje: "Pidä Puhuria rinnan edessä. Astu toinen jalka eteen ja työnnä samalla Puhuri suorille käsille. Palauta Puhuri rinnalle ja astu takaisin. Vaihda jalkaa.",
         kavelyOtsikko: "4 → 5 | Pitkät askeleet",
-
-        kavelyOhje:
-            "Kokeile hieman pidempiä askelia. " +
-            "Palaa välillä omaan luonnolliseen askelpituuteesi. " +
-            "Miten tuuli liikuttaa ympäristöä?"
+        kavelyOhje: "Kokeile hieman pidempiä askelia. Palaa välillä omaan luonnolliseen askelpituuteesi. Miten tuuli liikuttaa ympäristöä?"
     },
-
     {
         id: 5,
         nimi: "KEMI – nappaa hetkesi!",
         lat: 65.731804,
         lon: 24.551622,
-
-        opastus:
-            "Matka jatkuu eteenpäin, seuraa karttaa.",
-
-        tehtava:
-            "Ota kuva, jossa näkyvät KEMI-kirjaimet " +
-            "ja oma Puhurisi. Keksi oma Puhuri-poseeraus!",
-
+        opastus: "Matka jatkuu eteenpäin, seuraa karttaa.",
+        tehtava: "Ota kuva, jossa näkyvät KEMI-kirjaimet ja oma Puhurisi. Keksi oma Puhuri-poseeraus!",
         liikuntaNimi: "Puhurin vartalonkierto",
-
-        liikuntaOhje:
-            "Seiso tukevasti ja pidä Puhuria edessäsi " +
-            "kyynärpäät koukussa. " +
-            "Kierrä ylävartaloa rauhallisesti puolelta toiselle. " +
-            "Pidä lantio mahdollisimman paikallaan.",
-
+        liikuntaOhje: "Seiso tukevasti ja pidä Puhuria edessäsi kyynärpäät koukussa. Kierrä ylävartaloa rauhallisesti puolelta toiselle. Pidä lantio mahdollisimman paikallaan.",
         kavelyOtsikko: "5 → 6 | Voimakkaat askeleet",
-
-        kavelyOhje:
-            "Kävele ryhdikkäästi ja ota napakoita, " +
-            "hallittuja askelia. " +
-            "Tuntuuko tuuli erilaiselta avoimessa " +
-            "ja suojaisessa paikassa?"
+        kavelyOhje: "Kävele ryhdikkäästi ja ota napakoita, hallittuja askelia. Tuntuuko tuuli erilaiselta avoimessa ja suojaisessa paikassa?"
     },
-
     {
         id: 6,
         nimi: "Aikamatka Kemiin",
         lat: 65.730488,
         lon: 24.554391,
-
-        opastus:
-            "Kierros jatkuu eteenpäin reitillä.",
-
-        tehtava:
-            "Kuvittele olevasi tässä sata vuotta sitten. " +
-            "Mikä ympärilläsi olisi toisin?",
-
+        opastus: "Kierros jatkuu eteenpäin reitillä.",
+        tehtava: "Kuvittele olevasi tässä sata vuotta sitten. Mikä ympärilläsi olisi toisin?",
         liikuntaNimi: "Puhurin soutu",
-
-        liikuntaOhje:
-            "Koukista hieman polvia ja kallistu lonkista eteen. " +
-            "Ojenna kädet alaviistoon. " +
-            "Vedä Puhuri kohti napaa koukistamalla kyynärpäitä " +
-            "ja ojenna kädet takaisin alaviistoon.",
-
+        liikuntaOhje: "Koukista hieman polvia ja kallistu lonkista eteen. Ojenna kädet alaviistoon. Vedä Puhuri kohti napaa koukistamalla kyynärpäitä ja ojenna kädet takaisin alaviistoon.",
         kavelyOtsikko: "6 → 7 | Tuulen puuskat",
-
-        kavelyOhje:
-            "Tihennä askelia ja lisää vauhtia. " +
-            "Rauhoita sitten tahtia. " +
-            "Toista oman tuntemuksesi mukaan. " +
-            "Voimistuuko vai tyyntyykö tuuli?"
+        kavelyOhje: "Tihennä askelia ja lisää vauhtia. Rauhoita sitten tahtia. Toista oman tuntemuksesi mukaan. Voimistuuko vai tyyntyykö tuuli?"
     },
-
     {
         id: 7,
         nimi: "Luonnossa",
         lat: 65.727770,
         lon: 24.558873,
-
-        opastus:
-            "Lähestytään loppua, suuntaa kohti maalia.",
-
-        tehtava:
-            "Pysähdy kuuntelemaan luonnon musiikkia. " +
-            "Mitä ääniä löydät? Nimeä suosikkisi!",
-
+        opastus: "Lähestytään loppua, suuntaa kohti maalia.",
+        tehtava: "Pysähdy kuuntelemaan luonnon musiikkia. Mitä ääniä löydät? Nimeä suosikkisi!",
         liikuntaNimi: "Puhurin sivutaivutus",
-
-        liikuntaOhje:
-            "Pidä Puhuria molemmin käsin vartalon edessä. " +
-            "Taivuta ylävartaloa rauhallisesti hieman " +
-            "oikealle ja vasemmalle. " +
-            "Palaa aina keskelle.",
-
+        liikuntaOhje: "Pidä Puhuria molemmin käsin vartalon edessä. Taivuta ylävartaloa rauhallisesti hieman oikealle ja vasemmalle. Palaa aina keskelle.",
         kavelyOtsikko: "7 → 8 | Anna tuulen kuljettaa",
-
-        kavelyOhje:
-            "Hidasta vähitellen vauhtia. " +
-            "Rentouta hartiat ja nauti ympäristöstä. " +
-            "Mikä tuulen hetkistä jäi mieleesi?"
+        kavelyOhje: "Hidasta vähitellen vauhtia. Rentouta hartiat ja nauti ympäristöstä. Mikä tuulen hetkistä jäi mieleesi?"
     },
-
     {
         id: 8,
         nimi: "Sinä teit sen!",
         lat: 65.727026,
         lon: 24.565439,
-
-        opastus:
-            "Olet saapunut maaliin! Palauta Puhuri respaan.",
-
-        tehtava:
-            "Tuulireitti on kuljettu! " +
-            "Mikä hetki sai sinut hymyilemään? " +
-            "Anna itsellesi aplodit!",
-
+        opastus: "Olet saapunut maaliin! Palauta Puhuri respaan.",
+        tehtava: "Tuulireitti on kuljettu! Mikä hetki sai sinut hymyilemään? Anna itsellesi aplodit!",
         liikuntaNimi: "Puhurin hauiskääntö",
-
-        liikuntaOhje:
-            "Pidä Puhuria vartalon edessä. " +
-            "Koukista kyynärpäitä ja nosta Puhuri " +
-            "kohti rintaa. Laske rauhallisesti.",
-
+        liikuntaOhje: "Pidä Puhuria vartalon edessä. Koukista kyynärpäitä ja nosta Puhuri kohti rintaa. Laske rauhallisesti.",
         kavelyOtsikko: "",
-
-        kavelyOhje:
-            "Hienoa, sinä teit sen! " +
-            "Nähdään taas! Palauta Puhuri respaan."
+        kavelyOhje: "Hienoa, sinä teit sen! Nähdään taas! Palauta Puhuri respaan."
     }
 ];
 
@@ -275,9 +134,7 @@ let watchId = null;
 let map;
 let userMarker;
 let userCircle;
-
 let reittiLayer = null;
-let reittiRajat = null;
 
 let reittiKaynnissa = false;
 let tehtavaAuki = false;
@@ -301,6 +158,87 @@ let taskText;
 let nextTaskBtn;
 let exerciseName;
 let exerciseInstructions;
+
+// ========================================
+// LIU'UTETTAVA OHJEPALKKI
+// ========================================
+
+function alustaLiuutettavaPaneeli() {
+
+    const panelToggle =
+        document.getElementById("panel-toggle");
+
+    if (!infoCard || !panelToggle) {
+        return;
+    }
+
+    let touchStartY = null;
+
+    function asetaPaneelinTila(pienennetty) {
+
+        infoCard.classList.toggle(
+            "collapsed",
+            pienennetty
+        );
+
+        panelToggle.setAttribute(
+            "aria-expanded",
+            String(!pienennetty)
+        );
+
+        panelToggle.setAttribute(
+            "aria-label",
+            pienennetty
+                ? "Avaa ohjepalkki"
+                : "Pienennä ohjepalkki"
+        );
+    }
+
+    panelToggle.addEventListener("click", () => {
+
+        asetaPaneelinTila(
+            !infoCard.classList.contains("collapsed")
+        );
+
+    });
+
+    panelToggle.addEventListener(
+        "touchstart",
+        event => {
+
+            touchStartY = event.touches[0].clientY;
+
+        },
+        { passive: true }
+    );
+
+    panelToggle.addEventListener(
+        "touchend",
+        event => {
+
+            if (touchStartY === null) {
+                return;
+            }
+
+            const touchEndY =
+                event.changedTouches[0].clientY;
+
+            const erotus = touchEndY - touchStartY;
+
+            touchStartY = null;
+
+            if (erotus > 40) {
+                asetaPaneelinTila(true);
+            }
+
+            if (erotus < -40) {
+                asetaPaneelinTila(false);
+            }
+
+        },
+        { passive: true }
+    );
+}
 
 // ========================================
 // KARTAN ALUSTUS
@@ -329,13 +267,15 @@ window.addEventListener("DOMContentLoaded", () => {
     exerciseName = el("exercise-name");
     exerciseInstructions = el("exercise-instructions");
 
+    // Uusi liu'utettava paneeli
+
+    alustaLiuutettavaPaneeli();
+
     try {
 
         if (typeof L === "undefined") {
             throw new Error("Leaflet ei latautunut");
         }
-
-        // SULAVA KARTTA
 
         map = L.map("map", {
 
@@ -344,19 +284,14 @@ window.addEventListener("DOMContentLoaded", () => {
             maxBoundsViscosity: 0.3,
 
             minZoom: MIN_ZOOM,
-
             maxZoom: 19,
 
             zoomSnap: 0.5,
-
             zoomDelta: 0.5,
 
             inertia: true,
-
             inertiaDeceleration: 2500
         });
-
-        // OPENSTREETMAP
 
         L.tileLayer(
             "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -365,8 +300,6 @@ window.addEventListener("DOMContentLoaded", () => {
                 attribution: "© OpenStreetMap contributors"
             }
         ).addTo(map);
-
-        // ALUSTAVA NÄKYMÄ
 
         map.fitBounds(
             L.latLngBounds(
@@ -377,18 +310,14 @@ window.addEventListener("DOMContentLoaded", () => {
             }
         );
 
-        // ========================================
-        // SININEN REITTIVIIVA
-        // ========================================
+        // GEOJSON-REITTI
 
         fetch("reitti.geojson")
 
             .then(response => {
 
                 if (!response.ok) {
-                    throw new Error(
-                        `HTTP ${response.status}`
-                    );
+                    throw new Error(`HTTP ${response.status}`);
                 }
 
                 return response.json();
@@ -412,8 +341,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
                 if (rajat.isValid()) {
 
-                    reittiRajat = rajat;
-
                     map.setMaxBounds(
                         rajat.pad(REITIN_MARGINAALI)
                     );
@@ -421,10 +348,12 @@ window.addEventListener("DOMContentLoaded", () => {
                     map.options.maxBoundsViscosity = 0.3;
 
                     if (!gpsSaatiin) {
+
                         map.fitBounds(rajat, {
                             padding: [40, 40],
                             maxZoom: 15
                         });
+
                     }
                 }
             })
@@ -442,9 +371,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 }
             });
 
-        // ========================================
-        // SINISET RASTIPISTEET
-        // ========================================
+        // RASTIMERKIT
 
         tolpat.forEach((tolppa, index) => {
 
@@ -492,16 +419,12 @@ window.addEventListener("DOMContentLoaded", () => {
 
     } catch (error) {
 
-        console.error(
-            "Kartan alustusvirhe:",
-            error
-        );
+        console.error("Kartan alustusvirhe:", error);
 
         gpsStatus.textContent =
             "Kartan lataus epäonnistui.";
 
         startBtn.disabled = true;
-
         return;
     }
 
@@ -673,9 +596,7 @@ function paivitaReaaliaikainenSijainti(position) {
     } else {
 
         userMarker.setLatLng([lat, lon]);
-
         userCircle.setLatLng([lat, lon]);
-
         userCircle.setRadius(accuracy);
     }
 
