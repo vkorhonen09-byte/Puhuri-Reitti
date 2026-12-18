@@ -11,8 +11,6 @@
 
     <title>Puhuri – Tuulireitti</title>
 
-    <!-- Leaflet-karttakirjasto -->
-
     <link
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -33,7 +31,7 @@
 
     <div id="app-overlay">
 
-        <!-- UUSI KOMPAKTI LOGOPALKKI -->
+        <!-- LOGO -->
 
         <header class="puhuri-header">
 
@@ -53,7 +51,7 @@
 
         </header>
 
-        <!-- REITIN TIEDOT -->
+        <!-- ALAPALKKI -->
 
         <main>
 
@@ -62,7 +60,7 @@
                 class="action-btn"
                 type="button"
             >
-                Käynnistä reitti
+                🔄 Käynnistä reitti
             </button>
 
             <section
@@ -71,19 +69,40 @@
                 aria-label="Seuraava rasti"
             >
 
-                <span class="status-badge">
-                    Seuraava kohde
-                </span>
+                <!-- LIU'UTETTAVA KAHVA -->
 
-                <h2 id="target-name">---</h2>
+                <button
+                    id="panel-toggle"
+                    class="panel-toggle"
+                    type="button"
+                    aria-label="Pienennä tai suurenna ohjepalkki"
+                    aria-expanded="true"
+                    aria-controls="panel-content"
+                >
+                    <span class="drag-handle"></span>
+                </button>
 
-                <div class="distance-display">
-                    <span id="distance-tag">---</span>
+                <!-- PALKIN SISÄLTÖ -->
+
+                <div id="panel-content">
+
+                    <span class="status-badge">
+                        Seuraava kohde
+                    </span>
+
+                    <h2 id="target-name">---</h2>
+
+                    <div class="distance-display">
+
+                        <span id="distance-tag">---</span>
+
+                    </div>
+
+                    <p id="target-desc">
+                        Ladataan reittiohjeita...
+                    </p>
+
                 </div>
-
-                <p id="target-desc">
-                    Ladataan reittiohjeita...
-                </p>
 
             </section>
 
@@ -113,13 +132,9 @@
                 Olet saapunut rastille!
             </h2>
 
-            <!-- YMPÄRISTÖTEHTÄVÄ -->
-
             <h3>🌬️ TUNNE TUULI</h3>
 
             <p id="task-text"></p>
-
-            <!-- LIIKUNTATEHTÄVÄ -->
 
             <div class="physical-task">
 
@@ -136,14 +151,10 @@
 
             </div>
 
-            <!-- KÄVELYOHJE -->
-
             <div
                 id="walking-instructions"
                 class="walking-task"
             ></div>
-
-            <!-- JATKAMISPAINIKE -->
 
             <button
                 id="next-task-btn"
@@ -157,15 +168,11 @@
 
     </div>
 
-    <!-- ÄÄNIMERKKI -->
-
     <audio
         id="ping-sound"
         src="ping.mp3"
         preload="auto"
     ></audio>
-
-    <!-- JAVASCRIPT -->
 
     <script src="app.js"></script>
 
